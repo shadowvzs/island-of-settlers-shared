@@ -1,7 +1,14 @@
 import { entriesOfKind, entryByKey } from "./loader.ts";
+import { TERRAIN_GROUND_MATERIALS } from "./terrain.ts";
 import type {
   EntryOfKind, GrassPlantEntry, TileEntry, TileMaterialData, TileVariantData
 } from "./types/index.ts";
+
+/**
+ * Stable material-paint count. Never derive this from the active entries: retiring a material
+ * would otherwise renumber every variant paint value in saved maps.
+ */
+export const TILE_MATERIAL_COUNT = TERRAIN_GROUND_MATERIALS.length;
 
 /** Active tile entries: splat ground materials and render-only paint variants. */
 export const tileEntries = (): readonly TileEntry[] =>
@@ -32,7 +39,7 @@ export const tileEntryByVariant = (variant: TileVariantData["variant"]): TileEnt
  * variant channel. The channel is append-only, so adding a material never renumbers a saved variant paint.
  */
 export const tilePaintCode = (entry: TileEntry): number => entry.tile.type === "variant"
-  ? tileMaterialEntries().length + entry.tile.channel
+  ? TILE_MATERIAL_COUNT + entry.tile.channel
   : entry.code!;
 
 const isGrassPlant = (entry: EntryOfKind<"plant">): entry is GrassPlantEntry<"plant"> =>

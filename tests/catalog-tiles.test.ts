@@ -2,8 +2,9 @@ import assert from "node:assert/strict";
 import test from "node:test";
 
 import {
-  CORE_CATEGORIES, CORE_DATA_FILES, entriesOfKind, entryByKey, grassEntries, tileEntries, tileEntryByKey,
-  tileEntryByMaterial, tileEntryByVariant, tileMaterialEntries, tilePaintCode, tileVariantEntries, validateCatalog
+  CORE_CATEGORIES, CORE_DATA_FILES, entriesOfKind, entryByKey, grassEntries, TILE_MATERIAL_COUNT, tileEntries,
+  tileEntryByKey, tileEntryByMaterial, tileEntryByVariant, tileMaterialEntries, tilePaintCode, tileVariantEntries,
+  validateCatalog
 } from "../src/catalog/index.ts";
 import type { CatalogSource, ContentKind } from "../src/catalog/index.ts";
 import { TERRAIN_GROUND_MATERIALS, TERRAIN_GROUND_VARIANTS } from "../src/catalog/terrain.ts";
@@ -34,6 +35,8 @@ test("tiles: variants keep their append-only paint channels and have no material
   for (const variant of TERRAIN_GROUND_VARIANTS) assert.equal(tileEntryByVariant(variant)?.code, undefined);
   assert.deepEqual(tileEntries().slice(9).map(tilePaintCode), [9, 10, 11, 12, 13]);
   assert.equal(tilePaintCode(tileEntryByKey("mineGravel")!), 8);
+  // Variant paint values stay stable even if a material entry is retired later.
+  assert.equal(TILE_MATERIAL_COUNT, TERRAIN_GROUND_MATERIALS.length);
 });
 
 test("tiles: buildable is the 0/1/2 terrain policy", () => {
