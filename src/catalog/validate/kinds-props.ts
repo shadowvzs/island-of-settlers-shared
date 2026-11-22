@@ -15,15 +15,25 @@ const checkEditor = (value: unknown, path: string, sink: IssueSink) => {
   if (editor?.label !== undefined) checkContentText(editor.label, `${path}.label`, sink);
 };
 
+const GENERATOR_RULES: FieldRules = {
+  randomPlacement: optional(value => typeof value === "boolean", "A boolean")
+};
+
+const checkGenerator = (value: unknown, path: string, sink: IssueSink) => {
+  checkFields(value, path, sink, GENERATOR_RULES, "{ randomPlacement? }");
+};
+
 const PROP_RULES: FieldRules = {
   editor: optional(isPlainObject, "An editor tool choice"),
+  generator: optional(isPlainObject, "A generator block"),
   layer: rule(isOneOf(["adventure", "cover", "worldProp"]), "adventure, cover or worldProp")
 };
 
 /** Ground props: the persisted prop-kind byte is required. */
 const checkProp: PayloadCheck = (payload, path, sink, _context, entry) => {
-  const fields = checkFields(payload, path, sink, PROP_RULES, "{ layer, editor? }");
+  const fields = checkFields(payload, path, sink, PROP_RULES, "{ layer, editor?, generator? }");
   if (fields?.editor !== undefined) checkEditor(fields.editor, `${path}.editor`, sink);
+  if (fields?.generator !== undefined) checkGenerator(fields.generator, `${path}.generator`, sink);
   if (!isSafeCount(entry.code)) sink.add("payload", path.replace(/\.prop$/, ".code"), "A prop byte is required");
 };
 

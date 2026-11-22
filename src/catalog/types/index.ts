@@ -41,7 +41,7 @@ export type {
   NationEntry, NationTerrainAffinity, NationTerrainPalette, NationTerrainTrees, NationTerrainWater
 } from "./nation.ts";
 export type { OfferEntry } from "./offer.ts";
-export type { DepositEntry, EditorToolChoice, PropEntry, PropLayer } from "./props.ts";
+export type { DepositEntry, EditorToolChoice, PropEntry, PropGenerator, PropLayer } from "./props.ts";
 export type {
   AssetRef, AssetRoot, ContentId, ContentKind, CueId, ModelRef, RecipeId, RuleId, SidecarRef
 } from "./refs.ts";

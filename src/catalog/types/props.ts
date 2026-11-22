@@ -14,10 +14,16 @@ export interface EditorToolChoice {
  */
 export type PropLayer = "adventure" | "cover" | "worldProp";
 
+/** How world generation may use a prop kind; absent fields keep the engine default. */
+export interface PropGenerator {
+  /** False keeps the kind out of random generation; an editor choice may still place it. */
+  randomPlacement?: boolean;
+}
+
 /** A ground prop: its `code` is the persisted prop-kind byte (`PROP`, `COVER`, `ADVENTURE_PROP`). */
 export interface PropEntry extends ContentEntryBase<"plant" | "shell" | "stone" | "tree"> {
   code: number;
-  prop: { editor?: EditorToolChoice; layer: PropLayer };
+  prop: { editor?: EditorToolChoice; generator?: PropGenerator; layer: PropLayer };
 }
 
 /** A resource deposit: mine zone ores (`code` = `ORE` byte) and authored stone boulders (marble, …). */
