@@ -518,7 +518,15 @@
         "en": "Seed grass"
       }
     },
+    "icon": {
+      "root": "clientAssets",
+      "path": "editor-icons/doodad-seed-grass.webp"
+    },
     "prop": {
+      "editor": {
+        "order": 9,
+        "tool": "doodad"
+      },
       "layer": "cover"
     }
   },
@@ -538,7 +546,15 @@
         "en": "Clover"
       }
     },
+    "icon": {
+      "root": "clientAssets",
+      "path": "editor-icons/doodad-clover.webp"
+    },
     "prop": {
+      "editor": {
+        "order": 10,
+        "tool": "doodad"
+      },
       "layer": "cover"
     }
   },
@@ -558,7 +574,15 @@
         "en": "Field weed"
       }
     },
+    "icon": {
+      "root": "clientAssets",
+      "path": "editor-icons/doodad-field-weed.webp"
+    },
     "prop": {
+      "editor": {
+        "order": 11,
+        "tool": "doodad"
+      },
       "layer": "cover"
     }
   },
@@ -578,7 +602,15 @@
         "en": "Yellow wildflower"
       }
     },
+    "icon": {
+      "root": "clientAssets",
+      "path": "editor-icons/doodad-yellow-wildflower.webp"
+    },
     "prop": {
+      "editor": {
+        "order": 12,
+        "tool": "doodad"
+      },
       "layer": "cover"
     }
   },
@@ -598,7 +630,15 @@
         "en": "White wildflower"
       }
     },
+    "icon": {
+      "root": "clientAssets",
+      "path": "editor-icons/doodad-white-wildflower.webp"
+    },
     "prop": {
+      "editor": {
+        "order": 13,
+        "tool": "doodad"
+      },
       "layer": "cover"
     }
   },
@@ -618,7 +658,15 @@
         "en": "Pink wildflower"
       }
     },
+    "icon": {
+      "root": "clientAssets",
+      "path": "editor-icons/doodad-pink-wildflower.webp"
+    },
     "prop": {
+      "editor": {
+        "order": 14,
+        "tool": "doodad"
+      },
       "layer": "cover"
     }
   },
@@ -638,7 +686,15 @@
         "en": "Thistle"
       }
     },
+    "icon": {
+      "root": "clientAssets",
+      "path": "editor-icons/doodad-thistle.webp"
+    },
     "prop": {
+      "editor": {
+        "order": 15,
+        "tool": "doodad"
+      },
       "layer": "cover"
     }
   },
