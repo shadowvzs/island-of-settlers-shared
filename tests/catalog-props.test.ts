@@ -25,6 +25,13 @@ test("ground props and deposits keep their persisted bytes and editor tool order
     ["seashell", "snailShell", "seaStar", "seaSnailShell", "openShell"]);
 });
 
+test("stones: random scatter and resource-guarantee placement are separate policies", () => {
+  assert.equal(entryByKey("stone", "smallRock")?.prop.generator?.randomPlacement, false);
+  assert.equal(entryByKey("stone", "smallRock")?.prop.generator?.resourcePlacement, "none");
+  // The home stone guarantee keeps `any`: a boulder cluster on open grass is the fallback source.
+  assert.equal(entryByKey("stone", "largeRock")?.prop.generator?.resourcePlacement, "rocky");
+});
+
 test("the validator refuses ground props without a byte and malformed editor choices", () => {
   const rock = { ...structuredClone(entryByKey("stone", "smallRock")), id: "stone:test", key: "test", code: 99 };
   assert.deepEqual(codesWith("stone", rock), []);
@@ -33,6 +40,9 @@ test("the validator refuses ground props without a byte and malformed editor cho
   assert.ok(codesWith("stone", { ...rock, prop: { editor: { order: 0, tool: "brush" }, layer: "worldProp" } })
     .includes("payload"));
   assert.ok(codesWith("stone", { ...rock, code: 4 }).includes("duplicateCode"));
+  assert.ok(codesWith("stone", {
+    ...rock, prop: { ...rock.prop, generator: { resourcePlacement: "grass" } }
+  }).includes("payload"));
   const ore = { ...structuredClone(entryByKey("deposit", "coalOre")), id: "deposit:test", key: "test", code: 9 };
   assert.ok(codesWith("deposit", { ...ore, code: undefined }).includes("payload"));
 });

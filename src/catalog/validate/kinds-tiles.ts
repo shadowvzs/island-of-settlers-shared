@@ -9,11 +9,12 @@ const isRgb = (value: unknown) =>
   Array.isArray(value) && value.length === 3 && value.every(isFiniteNumber);
 
 const GENERATOR_RULES: FieldRules = {
+  decorative: optional(value => typeof value === "boolean", "A boolean"),
   randomPlacement: optional(value => typeof value === "boolean", "A boolean")
 };
 
 const checkGenerator = (value: unknown, path: string, sink: IssueSink) => {
-  checkFields(value, path, sink, GENERATOR_RULES, "{ randomPlacement? }");
+  checkFields(value, path, sink, GENERATOR_RULES, "{ randomPlacement?, decorative? }");
 };
 
 const MATERIAL_RULES: FieldRules = {

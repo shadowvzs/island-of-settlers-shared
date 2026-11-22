@@ -38,7 +38,8 @@
         "tool": "doodad"
       },
       "generator": {
-        "randomPlacement": false
+        "randomPlacement": false,
+        "resourcePlacement": "none"
       },
       "layer": "worldProp"
     }
@@ -80,6 +81,9 @@
         },
         "order": 1,
         "tool": "doodad"
+      },
+      "generator": {
+        "resourcePlacement": "rocky"
       },
       "layer": "worldProp"
     }

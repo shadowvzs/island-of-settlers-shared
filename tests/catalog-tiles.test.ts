@@ -55,11 +55,14 @@ test("tiles: the field-cover metadata keeps the old grassable list and tints", (
       "dirt", [0.78, 0.72, 0.48]]);
 });
 
-test("tiles: the two generated gravel tiles opt out of random generation", () => {
+test("tiles: the generated gravel and decorative rock tiles opt out of their own generator policies", () => {
   assert.equal(tileEntryByKey("gravel")?.tile.generator?.randomPlacement, false);
   assert.equal(tileEntryByKey("mineGravel")?.tile.generator?.randomPlacement, false);
   assert.equal(tileEntryByKey("coarseStones")?.tile.generator?.randomPlacement, undefined);
   assert.equal(tileEntryByKey("rock")?.tile.generator?.randomPlacement, undefined);
+  // Rock's structural mountain roles stay; only loose decorative rubble/talus is off.
+  assert.equal(tileEntryByKey("rock")?.tile.generator?.decorative, false);
+  assert.equal(tileEntryByKey("gravel")?.tile.generator?.decorative, undefined);
 });
 
 test("biome grass tuning lives on the existing plant cover entries, in mix order", () => {
@@ -89,6 +92,9 @@ test("the validator refuses malformed tile payloads and grass tuning", () => {
   }).includes("payload"));
   assert.ok(codesWith("tile", {
     ...grass, id: "tile:test", key: "test", tile: { ...grass.tile, generator: { randomPlacement: "no" } }
+  }).includes("payload"));
+  assert.ok(codesWith("tile", {
+    ...grass, id: "tile:test", key: "test", tile: { ...grass.tile, generator: { decorative: "no" } }
   }).includes("payload"));
 
   const variant = { ...tile("coarseStones"), id: "tile:test", key: "test" };

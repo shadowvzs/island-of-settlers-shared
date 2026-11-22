@@ -14,10 +14,19 @@ export interface EditorToolChoice {
  */
 export type PropLayer = "adventure" | "cover" | "worldProp";
 
+/**
+ * Where a resource-guarantee pass may place a stone boulder: anywhere (`any`), only stony ground
+ * (`rocky`: rock, dirt, gravel or mine ground) or nowhere (`none`). Random scatter and editor placement are
+ * governed separately by `randomPlacement`, not by this field.
+ */
+export type ResourcePlacement = "any" | "none" | "rocky";
+
 /** How world generation may use a prop kind; absent fields keep the engine default. */
 export interface PropGenerator {
   /** False keeps the kind out of random generation; an editor choice may still place it. */
   randomPlacement?: boolean;
+  /** Resource-guarantee placement policy for stone boulders (default `any`). */
+  resourcePlacement?: ResourcePlacement;
 }
 
 /**

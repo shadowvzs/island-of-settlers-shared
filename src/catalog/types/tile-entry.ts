@@ -8,6 +8,11 @@ export type TileBuildable = (typeof TILE_BUILDABLE)[keyof typeof TILE_BUILDABLE]
 /** How the world generator may use a tile; absent fields keep the engine default. */
 export interface TileGenerator {
   /**
+   * False skips the loose decorative rock of the rock layer (rubble, outcrop boulders and pebbles/talus). The
+   * structural mountain rock (slabs, plates, lips, masses) and the terrain/material itself stay.
+   */
+  decorative?: boolean;
+  /**
    * False keeps the tile out of random/decorative generation. Structural terrain rules (the rock of a mountain,
    * sand of a beach, mine gravel of an ore deposit) and editor paint are separate and stay.
    */

@@ -16,11 +16,12 @@ const checkEditor = (value: unknown, path: string, sink: IssueSink) => {
 };
 
 const GENERATOR_RULES: FieldRules = {
-  randomPlacement: optional(value => typeof value === "boolean", "A boolean")
+  randomPlacement: optional(value => typeof value === "boolean", "A boolean"),
+  resourcePlacement: optional(isOneOf(["any", "none", "rocky"]), "any, none or rocky")
 };
 
 const checkGenerator = (value: unknown, path: string, sink: IssueSink) => {
-  checkFields(value, path, sink, GENERATOR_RULES, "{ randomPlacement? }");
+  checkFields(value, path, sink, GENERATOR_RULES, "{ randomPlacement?, resourcePlacement? }");
 };
 
 const isRgb = (value: unknown) => Array.isArray(value) && value.length === 3 && value.every(isFiniteNumber);

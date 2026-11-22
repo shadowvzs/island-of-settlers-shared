@@ -96,7 +96,13 @@
     "tags": ["tile", "ground", "material", "rocky", "stones"],
     "text": { "name": { "key": "mapEditor.catalog.tile.rock", "en": "Rock" } },
     "icon": { "root": "clientAssets", "path": "editor-icons/tile-rock.webp" },
-    "tile": { "type": "material", "material": "rock", "buildable": 0, "order": 5 }
+    "tile": {
+      "type": "material",
+      "material": "rock",
+      "buildable": 0,
+      "order": 5,
+      "generator": { "decorative": false }
+    }
   },
   {
     "id": "tile:snow",
