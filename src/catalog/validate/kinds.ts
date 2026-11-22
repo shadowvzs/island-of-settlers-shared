@@ -9,6 +9,7 @@ import { LIFE_KIND_RULES } from "./kinds-life.ts";
 import { PROP_KIND_RULES } from "./kinds-props.ts";
 import { SHIP_KIND_RULES } from "./kinds-ships.ts";
 import { SHOP_KIND_RULES } from "./kinds-shop.ts";
+import { TILE_KIND_RULES } from "./kinds-tiles.ts";
 import { UNIT_KIND_RULES } from "./kinds-units.ts";
 import { checkNationPayload } from "./nation-terrain.ts";
 
@@ -56,6 +57,7 @@ export const KIND_RULES: Readonly<Partial<Record<ContentKind, KindRule>>> = {
   ...PROP_KIND_RULES,
   ...SHIP_KIND_RULES,
   ...SHOP_KIND_RULES,
+  ...TILE_KIND_RULES,
   ...UNIT_KIND_RULES,
   nation: { check: checkNationPayload, payload: "nation" },
   ware: { check: checkWare, payload: "ware" }

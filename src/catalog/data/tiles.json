@@ -1,0 +1,204 @@
+[
+  {
+    "id": "tile:grass",
+    "kind": "tile",
+    "key": "grass",
+    "code": 0,
+    "category": "tile",
+    "family": "tile.grass",
+    "tags": ["tile", "ground", "material", "grassy"],
+    "text": { "name": { "key": "settings.graphics.toggle.grass", "en": "Grass" } },
+    "icon": { "root": "clientAssets", "path": "editor-icons/tile-grass.webp" },
+    "tile": {
+      "type": "material",
+      "material": "grass",
+      "buildable": 1,
+      "order": 0,
+      "grassable": true,
+      "coverTint": [0.84, 0.89, 0.56]
+    }
+  },
+  {
+    "id": "tile:lushGrass",
+    "kind": "tile",
+    "key": "lushGrass",
+    "code": 1,
+    "category": "tile",
+    "family": "tile.grass",
+    "tags": ["tile", "ground", "material", "grassy", "lush"],
+    "text": { "name": { "key": "mapEditor.catalog.tile.lushGrass", "en": "Clover meadow" } },
+    "icon": { "root": "clientAssets", "path": "editor-icons/tile-lush-grass.webp" },
+    "tile": {
+      "type": "material",
+      "material": "lushGrass",
+      "buildable": 1,
+      "order": 1,
+      "grassable": true,
+      "coverTint": [0.68, 0.87, 0.47]
+    }
+  },
+  {
+    "id": "tile:forestFloor",
+    "kind": "tile",
+    "key": "forestFloor",
+    "code": 2,
+    "category": "tile",
+    "family": "tile.grass",
+    "tags": ["tile", "ground", "material", "grassy", "forest"],
+    "text": { "name": { "key": "mapEditor.catalog.tile.forestFloor", "en": "Forest floor" } },
+    "icon": { "root": "clientAssets", "path": "editor-icons/tile-forest-floor.webp" },
+    "tile": {
+      "type": "material",
+      "material": "forestFloor",
+      "buildable": 1,
+      "order": 2,
+      "grassable": true,
+      "coverTint": [0.5, 0.55, 0.36]
+    }
+  },
+  {
+    "id": "tile:dirt",
+    "kind": "tile",
+    "key": "dirt",
+    "code": 3,
+    "category": "tile",
+    "family": "tile.soil",
+    "tags": ["tile", "ground", "material", "soily"],
+    "text": { "name": { "key": "mapEditor.catalog.tile.dirt", "en": "Dirt" } },
+    "icon": { "root": "clientAssets", "path": "editor-icons/tile-dirt.webp" },
+    "tile": {
+      "type": "material",
+      "material": "dirt",
+      "buildable": 1,
+      "order": 3,
+      "coverTint": [0.78, 0.72, 0.48]
+    }
+  },
+  {
+    "id": "tile:sand",
+    "kind": "tile",
+    "key": "sand",
+    "code": 4,
+    "category": "tile",
+    "family": "tile.sand",
+    "tags": ["tile", "ground", "material", "sandy"],
+    "text": { "name": { "key": "mapEditor.catalog.tile.sand", "en": "Sand" } },
+    "icon": { "root": "clientAssets", "path": "editor-icons/tile-sand.webp" },
+    "tile": { "type": "material", "material": "sand", "buildable": 1, "order": 4 }
+  },
+  {
+    "id": "tile:rock",
+    "kind": "tile",
+    "key": "rock",
+    "code": 5,
+    "category": "tile",
+    "family": "tile.rock",
+    "tags": ["tile", "ground", "material", "rocky", "stones"],
+    "text": { "name": { "key": "mapEditor.catalog.tile.rock", "en": "Rock" } },
+    "icon": { "root": "clientAssets", "path": "editor-icons/tile-rock.webp" },
+    "tile": { "type": "material", "material": "rock", "buildable": 0, "order": 5 }
+  },
+  {
+    "id": "tile:snow",
+    "kind": "tile",
+    "key": "snow",
+    "code": 6,
+    "category": "tile",
+    "family": "tile.snow",
+    "tags": ["tile", "ground", "material", "snowy"],
+    "text": { "name": { "key": "settings.weather.snow", "en": "Snow" } },
+    "icon": { "root": "clientAssets", "path": "editor-icons/tile-snow.webp" },
+    "tile": { "type": "material", "material": "snow", "buildable": 1, "order": 6 }
+  },
+  {
+    "id": "tile:gravel",
+    "kind": "tile",
+    "key": "gravel",
+    "code": 7,
+    "category": "tile",
+    "family": "tile.gravel",
+    "tags": ["tile", "ground", "material", "gravelly", "rocky", "stones"],
+    "text": { "name": { "key": "mapEditor.catalog.tile.gravel", "en": "Gravel" } },
+    "icon": { "root": "clientAssets", "path": "editor-icons/tile-gravel.webp" },
+    "tile": {
+      "type": "material",
+      "material": "gravel",
+      "buildable": 1,
+      "order": 7,
+      "generator": { "randomPlacement": false }
+    }
+  },
+  {
+    "id": "tile:mineGravel",
+    "kind": "tile",
+    "key": "mineGravel",
+    "code": 8,
+    "category": "tile",
+    "family": "tile.mine",
+    "tags": ["tile", "ground", "material", "mine", "gravelly"],
+    "text": { "name": { "key": "mapEditor.catalog.tile.mineGravel", "en": "Mine gravel" } },
+    "icon": { "root": "clientAssets", "path": "editor-icons/tile-mine-gravel.webp" },
+    "tile": {
+      "type": "material",
+      "material": "mineGravel",
+      "buildable": 2,
+      "order": 8,
+      "generator": { "randomPlacement": false }
+    }
+  },
+  {
+    "id": "tile:coarseStones",
+    "kind": "tile",
+    "key": "coarseStones",
+    "category": "tile",
+    "family": "tile.rock",
+    "tags": ["tile", "ground", "variant", "rocky", "stones"],
+    "text": { "name": { "key": "mapEditor.catalog.tile.coarseStones", "en": "Coarse stones" } },
+    "icon": { "root": "clientAssets", "path": "editor-icons/tile-coarse-stones.webp" },
+    "tile": { "type": "variant", "variant": "coarse-stones", "channel": 0, "order": 9 }
+  },
+  {
+    "id": "tile:moss",
+    "kind": "tile",
+    "key": "moss",
+    "category": "tile",
+    "family": "tile.grass",
+    "tags": ["tile", "ground", "variant", "grassy", "mossy"],
+    "text": { "name": { "key": "mapEditor.catalog.tile.moss", "en": "Moss" } },
+    "icon": { "root": "clientAssets", "path": "editor-icons/tile-moss.webp" },
+    "tile": { "type": "variant", "variant": "moss", "channel": 1, "order": 10 }
+  },
+  {
+    "id": "tile:swampMud",
+    "kind": "tile",
+    "key": "swampMud",
+    "category": "tile",
+    "family": "tile.soil",
+    "tags": ["tile", "ground", "variant", "soily", "wet"],
+    "text": { "name": { "key": "mapEditor.catalog.tile.swampMud", "en": "Swamp mud" } },
+    "icon": { "root": "clientAssets", "path": "editor-icons/tile-swamp-mud.webp" },
+    "tile": { "type": "variant", "variant": "swamp-mud", "channel": 2, "order": 11 }
+  },
+  {
+    "id": "tile:crackedEarth",
+    "kind": "tile",
+    "key": "crackedEarth",
+    "category": "tile",
+    "family": "tile.soil",
+    "tags": ["tile", "ground", "variant", "soily", "dry"],
+    "text": { "name": { "key": "mapEditor.catalog.tile.crackedEarth", "en": "Cracked earth" } },
+    "icon": { "root": "clientAssets", "path": "editor-icons/tile-cracked-earth.webp" },
+    "tile": { "type": "variant", "variant": "cracked-earth", "channel": 3, "order": 12 }
+  },
+  {
+    "id": "tile:tilledSoil",
+    "kind": "tile",
+    "key": "tilledSoil",
+    "category": "tile",
+    "family": "tile.soil",
+    "tags": ["tile", "ground", "variant", "soily", "cultivated"],
+    "text": { "name": { "key": "mapEditor.catalog.tile.tilledSoil", "en": "Tilled soil" } },
+    "icon": { "root": "clientAssets", "path": "editor-icons/tile-tilled-soil.webp" },
+    "tile": { "type": "variant", "variant": "tilled-soil", "channel": 4, "order": 13 }
+  }
+]

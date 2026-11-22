@@ -11,6 +11,17 @@
     }
   },
   {
+    "id": "tile",
+    "kind": "tile",
+    "order": 0,
+    "text": {
+      "name": {
+        "key": "content.category.tile.name",
+        "en": "Tiles"
+      }
+    }
+  },
+  {
     "id": "ware.building",
     "kind": "ware",
     "order": 0,

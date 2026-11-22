@@ -26,6 +26,7 @@ import ships from "./ships.json" with { type: "json" };
 import sounds from "./sounds.json" with { type: "json" };
 import soldiers from "./soldiers.json" with { type: "json" };
 import stones from "./stones.json" with { type: "json" };
+import tiles from "./tiles.json" with { type: "json" };
 import trees from "./trees.json" with { type: "json" };
 import wares from "./wares.json" with { type: "json" };
 import whales from "./whales.json" with { type: "json" };
@@ -50,6 +51,7 @@ export const CORE_DATA_FILES: readonly CatalogDataFile[] = [
   dataFile("offers.json", "offer", offers),
   dataFile("trees.json", "tree", trees),
   dataFile("stones.json", "stone", stones),
+  dataFile("tiles.json", "tile", tiles),
   dataFile("plants.json", "plant", plants),
   dataFile("shells.json", "shell", shells),
   dataFile("deposits.json", "deposit", deposits),

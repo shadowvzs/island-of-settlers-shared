@@ -2,7 +2,7 @@
 export type ContentKind =
   | "ware" | "building" | "bandit" | "settler" | "soldier" | "commander" | "ship" | "boat"
   | "animal" | "critter" | "fish" | "whale" | "bird" | "butterfly"
-  | "tree" | "stone" | "plant" | "shell" | "deposit" | "decoration"
+  | "tree" | "stone" | "plant" | "shell" | "deposit" | "decoration" | "tile"
   | "item" | "offer" | "nation" | "sound" | "music";
 
 /** `<kind>:<key>`; the key is the persisted identifier and never changes. */

@@ -2981,5 +2981,85 @@
   {
     "id": "music:harbour-lanterns",
     "key": "harbour-lanterns"
+  },
+  {
+    "code": 0,
+    "id": "tile:grass",
+    "key": "grass"
+  },
+  {
+    "code": 1,
+    "id": "tile:lushGrass",
+    "key": "lushGrass"
+  },
+  {
+    "code": 2,
+    "id": "tile:forestFloor",
+    "key": "forestFloor"
+  },
+  {
+    "code": 3,
+    "id": "tile:dirt",
+    "key": "dirt"
+  },
+  {
+    "code": 4,
+    "id": "tile:sand",
+    "key": "sand"
+  },
+  {
+    "code": 5,
+    "id": "tile:rock",
+    "key": "rock"
+  },
+  {
+    "code": 6,
+    "id": "tile:snow",
+    "key": "snow"
+  },
+  {
+    "code": 7,
+    "id": "tile:gravel",
+    "key": "gravel"
+  },
+  {
+    "code": 8,
+    "id": "tile:mineGravel",
+    "key": "mineGravel"
+  },
+  {
+    "id": "tile:coarseStones",
+    "key": "coarseStones"
+  },
+  {
+    "id": "tile:moss",
+    "key": "moss"
+  },
+  {
+    "id": "tile:swampMud",
+    "key": "swampMud"
+  },
+  {
+    "id": "tile:crackedEarth",
+    "key": "crackedEarth"
+  },
+  {
+    "id": "tile:tilledSoil",
+    "key": "tilledSoil"
+  },
+  {
+    "code": 43,
+    "id": "plant:savannaGrass",
+    "key": "savannaGrass"
+  },
+  {
+    "code": 44,
+    "id": "plant:jungleGrass",
+    "key": "jungleGrass"
+  },
+  {
+    "code": 45,
+    "id": "plant:forestGrass",
+    "key": "forestGrass"
   }
 ]

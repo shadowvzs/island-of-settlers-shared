@@ -9,13 +9,14 @@ import type { OfferEntry } from "./offer.ts";
 import type { DepositEntry, PropEntry } from "./props.ts";
 import type { ContentKind } from "./refs.ts";
 import type { ShipEntry } from "./ships.ts";
+import type { TileEntry } from "./tile-entry.ts";
 import type { CommanderEntry, SettlerEntry, SoldierEntry } from "./units.ts";
 import type { WareEntry } from "./ware.ts";
 
 /** Every entry type with data; a kind lane adds its entry type here together with its data file. */
 export type ContentEntry =
   BanditEntry | BuildingEntry | CommanderEntry | DecorationEntry | DepositEntry | ItemEntry | LifeEntry | MusicEntry
-  | NationEntry | OfferEntry | PropEntry | SettlerEntry | ShipEntry | SoldierEntry | SoundEntry | WareEntry;
+  | NationEntry | OfferEntry | PropEntry | SettlerEntry | ShipEntry | SoldierEntry | SoundEntry | TileEntry | WareEntry;
 /** The entry type of one kind. */
 export type EntryOfKind<K extends ContentKind> = DistributeKind<ContentEntry, K>;
 /** Entry types whose kind covers K (an entry type may serve several kinds, e.g. the ground props). */
@@ -41,12 +42,16 @@ export type {
   NationEntry, NationTerrainAffinity, NationTerrainPalette, NationTerrainTrees, NationTerrainWater
 } from "./nation.ts";
 export type { OfferEntry } from "./offer.ts";
-export type { DepositEntry, EditorToolChoice, PropEntry, PropGenerator, PropLayer } from "./props.ts";
+export type {
+  DepositEntry, EditorToolChoice, GrassPlantEntry, PropEntry, PropGenerator, PropGrassTuning, PropLayer
+} from "./props.ts";
 export type {
   AssetRef, AssetRoot, ContentId, ContentKind, CueId, ModelRef, RecipeId, RuleId, SidecarRef
 } from "./refs.ts";
 export type { RewardEntry, RewardEntryKind } from "./reward.ts";
 export type { ShipEntry, ShipHull, ShipLiveryKind } from "./ships.ts";
+export { TILE_BUILDABLE, type TileBuildable, type TileData, type TileEntry, type TileGenerator,
+  type TileMaterialData, type TileVariantData } from "./tile-entry.ts";
 export type {
   CommanderEntry, SettlerEntry, SoldierEntry, SoldierPortraits, SoldierProfile, WareAmounts
 } from "./units.ts";

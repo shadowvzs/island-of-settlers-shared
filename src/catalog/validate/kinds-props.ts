@@ -1,4 +1,4 @@
-import { isPlainObject, isSafeCount } from "../../validation/index.ts";
+import { isFiniteNumber, isPlainObject, isSafeCount } from "../../validation/index.ts";
 import { checkContentText } from "./entry.ts";
 import { checkFields, type FieldRules, isOneOf, optional, rule } from "./fields.ts";
 import type { IssueSink } from "./issues.ts";
@@ -23,17 +23,42 @@ const checkGenerator = (value: unknown, path: string, sink: IssueSink) => {
   checkFields(value, path, sink, GENERATOR_RULES, "{ randomPlacement? }");
 };
 
+const isRgb = (value: unknown) => Array.isArray(value) && value.length === 3 && value.every(isFiniteNumber);
+const isHeight = (value: unknown) => Array.isArray(value) && value.length === 2 && value.every(isFiniteNumber) &&
+  (value[0] as number) <= (value[1] as number);
+const isUnit = (value: unknown) => isFiniteNumber(value) && value >= 0 && value <= 1;
+
+const GRASS_RULES: FieldRules = {
+  dryTint: rule(isRgb, "An [r, g, b] colour"),
+  height: rule(isHeight, "A [min, max] height range"),
+  order: rule(isSafeCount, "A non-negative integer"),
+  selection: rule(isUnit, "A number from 0 to 1"),
+  shadowCasting: rule(value => typeof value === "boolean", "A boolean"),
+  sway: rule(isFiniteNumber, "A finite number"),
+  tint: rule(isRgb, "An [r, g, b] colour"),
+  variants: rule(value => isSafeCount(value) && (value as number) > 0, "A positive integer"),
+  windFlutter: rule(isFiniteNumber, "A finite number")
+};
+
 const PROP_RULES: FieldRules = {
   editor: optional(isPlainObject, "An editor tool choice"),
   generator: optional(isPlainObject, "A generator block"),
+  grass: optional(isPlainObject, "A biome grass tuning block"),
   layer: rule(isOneOf(["adventure", "cover", "worldProp"]), "adventure, cover or worldProp")
 };
 
-/** Ground props: the persisted prop-kind byte is required. */
+/** Ground props: the persisted prop-kind byte is required; biome grass tuning only on cover plants. */
 const checkProp: PayloadCheck = (payload, path, sink, _context, entry) => {
-  const fields = checkFields(payload, path, sink, PROP_RULES, "{ layer, editor?, generator? }");
+  const fields = checkFields(payload, path, sink, PROP_RULES,
+    "{ layer, editor?, generator?, grass? }");
   if (fields?.editor !== undefined) checkEditor(fields.editor, `${path}.editor`, sink);
   if (fields?.generator !== undefined) checkGenerator(fields.generator, `${path}.generator`, sink);
+  if (fields?.grass !== undefined) {
+    checkFields(fields.grass, `${path}.grass`, sink, GRASS_RULES,
+      "{ order, selection, tint, dryTint, height, sway, shadowCasting, variants, windFlutter }");
+    if (fields.layer !== "cover")
+      sink.add("payload", `${path}.grass`, "Only cover plants carry biome grass tuning");
+  }
   if (!isSafeCount(entry.code)) sink.add("payload", path.replace(/\.prop$/, ".code"), "A prop byte is required");
 };
 

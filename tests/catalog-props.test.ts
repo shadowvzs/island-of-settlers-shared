@@ -17,7 +17,9 @@ test("ground props and deposits keep their persisted bytes and editor tool order
   assert.equal(propEntryByCode(37)?.id, "shell:seaStar");
   assert.equal(propEntryByCode(255), undefined);
   assert.deepEqual(editorToolEntries("ore").map(entry => entry.code), [1, 2, 3, 4]);
-  assert.deepEqual(editorToolEntries("doodad").map(entry => entry.key), ["smallRock", "largeRock", "pebbles"]);
+  assert.deepEqual(editorToolEntries("doodad").map(entry => entry.key),
+    ["smallRock", "largeRock", "pebbles", "shortGrass", "tallGrass", "dryTuft", "savannaGrass", "jungleGrass",
+      "forestGrass"]);
   assert.equal(editorToolEntries("tree")[0]?.key, "hardwoodTree");
   assert.deepEqual(entriesOfKind("shell").map(entry => entry.key),
     ["seashell", "snailShell", "seaStar", "seaSnailShell", "openShell"]);

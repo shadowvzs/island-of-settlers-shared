@@ -16,6 +16,11 @@ export {
   entryByKey, getContentEntry
 } from "./loader.ts";
 export { nationTerrainAffinity } from "./nations.ts";
+export {
+  grassEntries, tileEntries, tileEntryByKey, tileEntryByMaterial, tileEntryByVariant, tileMaterialEntries,
+  tilePaintCode, tileVariantEntries
+} from "./tile-catalog.ts";
+export { TILE_BUILDABLE } from "./types/tile-entry.ts";
 export { fillPathTokens, type PathTokenValues } from "./paths.ts";
 export { editorChoice, type EditorPlaceable, editorToolEntries, propEntries, propEntryByCode } from "./props.ts";
 export { shipDeckCapacity, shipEntry, shipHull } from "./ships.ts";
