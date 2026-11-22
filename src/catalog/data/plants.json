@@ -709,8 +709,8 @@
       "grass": {
         "order": 1,
         "selection": 0.55,
-        "tint": [0.7, 1.02, 0.6],
-        "dryTint": [0.86, 0.94, 0.58],
+        "tint": [0.5, 1.05, 0.4],
+        "dryTint": [0.68, 0.92, 0.44],
         "height": [0.43, 0.55],
         "sway": 1.12,
         "shadowCasting": false,
