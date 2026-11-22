@@ -82,7 +82,7 @@
     "category": "tile",
     "family": "tile.sand",
     "tags": ["tile", "ground", "material", "sandy"],
-    "text": { "name": { "key": "mapEditor.catalog.tile.sand", "en": "Sand" } },
+    "text": { "name": { "key": "mapEditor.catalog.tile.sand", "en": "Sandy shore" } },
     "icon": { "root": "clientAssets", "path": "editor-icons/tile-sand.webp" },
     "tile": { "type": "material", "material": "sand", "buildable": 1, "order": 4 }
   },
@@ -124,7 +124,7 @@
     "category": "tile",
     "family": "tile.gravel",
     "tags": ["tile", "ground", "material", "gravelly", "rocky", "stones"],
-    "text": { "name": { "key": "mapEditor.catalog.tile.gravel", "en": "Gravel" } },
+    "text": { "name": { "key": "mapEditor.catalog.tile.gravel", "en": "Pebble shore" } },
     "icon": { "root": "clientAssets", "path": "editor-icons/tile-gravel.webp" },
     "tile": {
       "type": "material",
