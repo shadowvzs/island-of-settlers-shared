@@ -11,6 +11,17 @@
     }
   },
   {
+    "id": "coverMix",
+    "kind": "coverMix",
+    "order": 0,
+    "text": {
+      "name": {
+        "key": "content.category.coverMix.name",
+        "en": "Cover mixes"
+      }
+    }
+  },
+  {
     "id": "tile",
     "kind": "tile",
     "order": 0,

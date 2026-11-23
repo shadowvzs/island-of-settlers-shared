@@ -1,7 +1,7 @@
 import { entriesOfKind, entryByKey } from "./loader.ts";
 import { TERRAIN_GROUND_MATERIALS } from "./terrain.ts";
 import type {
-  CoverPlantEntry, EntryOfKind, GrassPlantEntry, TileEntry, TileMaterialData, TileVariantData
+  CoverMixEntry, CoverPlantEntry, EntryOfKind, GrassPlantEntry, TileEntry, TileMaterialData, TileVariantData
 } from "./types/index.ts";
 
 /**
@@ -49,6 +49,10 @@ export const coverPlantEntries = (): readonly CoverPlantEntry[] =>
   entriesOfKind("plant")
     .filter(isCoverPlant)
     .sort((first, second) => (first.prop.editor?.order ?? 0) - (second.prop.editor?.order ?? 0));
+
+/** Map-editor cover mixes, in their editor order. */
+export const coverMixEntries = (): readonly CoverMixEntry[] =>
+  [...entriesOfKind("coverMix")].sort((first, second) => first.coverMix.order - second.coverMix.order);
 
 const isGrassPlant = (entry: EntryOfKind<"plant">): entry is GrassPlantEntry<"plant"> =>
   entry.prop.grass !== undefined;

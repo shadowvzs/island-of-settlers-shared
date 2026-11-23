@@ -1,0 +1,249 @@
+[
+  {
+    "id": "coverMix:meadow",
+    "kind": "coverMix",
+    "key": "meadow",
+    "category": "coverMix",
+    "family": "coverMix.meadow",
+    "tags": [
+      "cover",
+      "mix"
+    ],
+    "text": {
+      "name": {
+        "key": "content.coverMix.meadow.name",
+        "en": "Meadow mix"
+      }
+    },
+    "icon": {
+      "root": "clientAssets",
+      "path": "editor-icons/doodad-short-grass.webp"
+    },
+    "coverMix": {
+      "order": 0,
+      "paintValue": 64,
+      "plants": [
+        {
+          "plant": "plant:shortGrass",
+          "weight": 40
+        },
+        {
+          "plant": "plant:tallGrass",
+          "weight": 15
+        },
+        {
+          "plant": "plant:clover",
+          "weight": 15
+        },
+        {
+          "plant": "plant:seedGrass",
+          "weight": 10
+        },
+        {
+          "plant": "plant:yellowFlower",
+          "weight": 8
+        },
+        {
+          "plant": "plant:whiteFlower",
+          "weight": 8
+        },
+        {
+          "plant": "plant:pinkFlower",
+          "weight": 4
+        }
+      ],
+      "recommendedTiles": [
+        "tile:grass",
+        "tile:lushGrass"
+      ]
+    }
+  },
+  {
+    "id": "coverMix:wildflowers",
+    "kind": "coverMix",
+    "key": "wildflowers",
+    "category": "coverMix",
+    "family": "coverMix.wildflowers",
+    "tags": [
+      "cover",
+      "mix"
+    ],
+    "text": {
+      "name": {
+        "key": "content.coverMix.wildflowers.name",
+        "en": "Wildflower mix"
+      }
+    },
+    "icon": {
+      "root": "clientAssets",
+      "path": "editor-icons/doodad-yellow-wildflower.webp"
+    },
+    "coverMix": {
+      "order": 1,
+      "paintValue": 65,
+      "plants": [
+        {
+          "plant": "plant:shortGrass",
+          "weight": 30
+        },
+        {
+          "plant": "plant:yellowFlower",
+          "weight": 20
+        },
+        {
+          "plant": "plant:whiteFlower",
+          "weight": 20
+        },
+        {
+          "plant": "plant:pinkFlower",
+          "weight": 15
+        },
+        {
+          "plant": "plant:clover",
+          "weight": 15
+        }
+      ],
+      "recommendedTiles": [
+        "tile:grass",
+        "tile:lushGrass"
+      ]
+    }
+  },
+  {
+    "id": "coverMix:dryGrassland",
+    "kind": "coverMix",
+    "key": "dryGrassland",
+    "category": "coverMix",
+    "family": "coverMix.dryGrassland",
+    "tags": [
+      "cover",
+      "mix"
+    ],
+    "text": {
+      "name": {
+        "key": "content.coverMix.dryGrassland.name",
+        "en": "Dry grassland mix"
+      }
+    },
+    "icon": {
+      "root": "clientAssets",
+      "path": "editor-icons/doodad-dry-tuft.webp"
+    },
+    "coverMix": {
+      "order": 2,
+      "paintValue": 66,
+      "plants": [
+        {
+          "plant": "plant:savannaGrass",
+          "weight": 40
+        },
+        {
+          "plant": "plant:dryTuft",
+          "weight": 30
+        },
+        {
+          "plant": "plant:seedGrass",
+          "weight": 15
+        },
+        {
+          "plant": "plant:thistle",
+          "weight": 10
+        },
+        {
+          "plant": "plant:fieldWeed",
+          "weight": 5
+        }
+      ],
+      "recommendedTiles": [
+        "tile:dirt",
+        "tile:grass"
+      ]
+    }
+  },
+  {
+    "id": "coverMix:forestUndergrowth",
+    "kind": "coverMix",
+    "key": "forestUndergrowth",
+    "category": "coverMix",
+    "family": "coverMix.forestUndergrowth",
+    "tags": [
+      "cover",
+      "mix"
+    ],
+    "text": {
+      "name": {
+        "key": "content.coverMix.forestUndergrowth.name",
+        "en": "Forest undergrowth mix"
+      }
+    },
+    "icon": {
+      "root": "clientAssets",
+      "path": "editor-icons/doodad-forest-grass.webp"
+    },
+    "coverMix": {
+      "order": 3,
+      "paintValue": 67,
+      "plants": [
+        {
+          "plant": "plant:forestGrass",
+          "weight": 60
+        },
+        {
+          "plant": "plant:shortGrass",
+          "weight": 20
+        },
+        {
+          "plant": "plant:tallGrass",
+          "weight": 20
+        }
+      ],
+      "recommendedTiles": [
+        "tile:forestFloor",
+        "tile:grass"
+      ]
+    }
+  },
+  {
+    "id": "coverMix:jungleUndergrowth",
+    "kind": "coverMix",
+    "key": "jungleUndergrowth",
+    "category": "coverMix",
+    "family": "coverMix.jungleUndergrowth",
+    "tags": [
+      "cover",
+      "mix"
+    ],
+    "text": {
+      "name": {
+        "key": "content.coverMix.jungleUndergrowth.name",
+        "en": "Jungle undergrowth mix"
+      }
+    },
+    "icon": {
+      "root": "clientAssets",
+      "path": "editor-icons/doodad-jungle-grass.webp"
+    },
+    "coverMix": {
+      "order": 4,
+      "paintValue": 68,
+      "plants": [
+        {
+          "plant": "plant:jungleGrass",
+          "weight": 70
+        },
+        {
+          "plant": "plant:tallGrass",
+          "weight": 20
+        },
+        {
+          "plant": "plant:clover",
+          "weight": 10
+        }
+      ],
+      "recommendedTiles": [
+        "tile:lushGrass",
+        "tile:forestFloor"
+      ]
+    }
+  }
+]

@@ -83,6 +83,30 @@ export interface PropEntry extends ContentEntryBase<"plant" | "shell" | "stone" 
   };
 }
 
+/** One member plant of a cover mix and its share weight. */
+export interface CoverMixPlant {
+  /** A cover plant id (`plant:<key>` with `prop.cover`). */
+  plant: string;
+  weight: number;
+}
+
+/**
+ * A map-editor cover mix (`coverMix:<key>`): one paint brush that grows several cover plants together, each
+ * tuft picking a member by weight. `paintValue` shares the cover plants' map paint byte space (unique).
+ */
+export interface CoverMixData {
+  /** Editor palette position after the single plants, lower first. */
+  order: number;
+  paintValue: number;
+  plants: readonly CoverMixPlant[];
+  /** Tiles (`tile:<key>`) the mix naturally belongs on: the map editor suggests them. */
+  recommendedTiles?: readonly string[];
+}
+
+export interface CoverMixEntry extends ContentEntryBase<"coverMix"> {
+  coverMix: CoverMixData;
+}
+
 /** A cover plant entry that the map editor can paint (`prop.cover`). */
 export type CoverPlantEntry = PropEntry & { kind: "plant"; prop: PropEntry["prop"] & { cover: PropCoverData } };
 

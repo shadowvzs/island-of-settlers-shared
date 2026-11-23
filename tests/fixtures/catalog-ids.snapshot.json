@@ -3061,5 +3061,25 @@
     "code": 45,
     "id": "plant:forestGrass",
     "key": "forestGrass"
+  },
+  {
+    "id": "coverMix:meadow",
+    "key": "meadow"
+  },
+  {
+    "id": "coverMix:wildflowers",
+    "key": "wildflowers"
+  },
+  {
+    "id": "coverMix:dryGrassland",
+    "key": "dryGrassland"
+  },
+  {
+    "id": "coverMix:forestUndergrowth",
+    "key": "forestUndergrowth"
+  },
+  {
+    "id": "coverMix:jungleUndergrowth",
+    "key": "jungleUndergrowth"
   }
 ]

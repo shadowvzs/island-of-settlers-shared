@@ -92,16 +92,24 @@ const checkUniqueness = (files: readonly CatalogDataFile[], sink: IssueSink) => 
   });
 };
 
-/** Cover paint bytes are map data: unique across every cover plant. */
+/** The cover paint block of an entry (a cover plant's `prop.cover` or a `coverMix`) and its path suffix. */
+const coverPaintOf = (entry: Record<string, unknown>) => {
+  if (isPlainObject(entry.prop) && isPlainObject(entry.prop.cover)) return { block: entry.prop.cover, at: "prop.cover" };
+  if (isPlainObject(entry.coverMix)) return { block: entry.coverMix, at: "coverMix" };
+  return null;
+};
+
+/** Cover paint bytes are map data: unique across every cover plant and cover mix. */
 const checkCoverPaintValues = (files: readonly CatalogDataFile[], sink: IssueSink) => {
   const values = new Map<unknown, string>();
   for (const file of files) entryList(file, createIssueSink()).forEach((entry, index) => {
-    if (!isPlainObject(entry) || !isPlainObject(entry.prop) || !isPlainObject(entry.prop.cover)) return;
-    const value = entry.prop.cover.paintValue;
+    const paint = isPlainObject(entry) ? coverPaintOf(entry) : null;
+    if (!paint) return;
+    const value = paint.block.paintValue;
     const owner = values.get(value);
-    if (owner) sink.add("duplicateCode", `${file.file}[${index}].prop.cover.paintValue`,
+    if (owner) sink.add("duplicateCode", `${file.file}[${index}].${paint.at}.paintValue`,
       `Cover paint value ${String(value)} is already ${owner}`);
-    values.set(value, String(entry.id));
+    values.set(value, String((entry as Record<string, unknown>).id));
   });
 };
 

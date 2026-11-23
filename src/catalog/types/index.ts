@@ -6,7 +6,7 @@ import type { ItemEntry } from "./item.ts";
 import type { LifeEntry } from "./life.ts";
 import type { NationEntry } from "./nation.ts";
 import type { OfferEntry } from "./offer.ts";
-import type { DepositEntry, PropEntry } from "./props.ts";
+import type { CoverMixEntry, DepositEntry, PropEntry } from "./props.ts";
 import type { ContentKind } from "./refs.ts";
 import type { ShipEntry } from "./ships.ts";
 import type { TileEntry } from "./tile-entry.ts";
@@ -15,7 +15,8 @@ import type { WareEntry } from "./ware.ts";
 
 /** Every entry type with data; a kind lane adds its entry type here together with its data file. */
 export type ContentEntry =
-  BanditEntry | BuildingEntry | CommanderEntry | DecorationEntry | DepositEntry | ItemEntry | LifeEntry | MusicEntry
+  BanditEntry | BuildingEntry | CommanderEntry | CoverMixEntry | DecorationEntry | DepositEntry | ItemEntry
+  | LifeEntry | MusicEntry
   | NationEntry | OfferEntry | PropEntry | SettlerEntry | ShipEntry | SoldierEntry | SoundEntry | TileEntry | WareEntry;
 /** The entry type of one kind. */
 export type EntryOfKind<K extends ContentKind> = DistributeKind<ContentEntry, K>;
@@ -43,7 +44,7 @@ export type {
 } from "./nation.ts";
 export type { OfferEntry } from "./offer.ts";
 export type {
-  CoverPlantEntry, DepositEntry, EditorToolChoice, GrassPlantEntry, PropCoverData, PropEntry, PropGenerator,
+  CoverMixData, CoverMixEntry, CoverMixPlant, CoverPlantEntry, DepositEntry, EditorToolChoice, GrassPlantEntry, PropCoverData, PropEntry, PropGenerator,
   PropGrassTuning, PropLayer, ResourcePlacement
 } from "./props.ts";
 export type {

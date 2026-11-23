@@ -103,7 +103,28 @@ const checkDeposit: PayloadCheck = (payload, path, sink, _context, entry) => {
     sink.add("payload", path.replace(/\.deposit$/, ".code"), "A mine zone ore has its ORE byte");
 };
 
+const isMixPlants = (value: unknown) => Array.isArray(value) && value.length > 0 && value.every(item =>
+  isPlainObject(item) && typeof item.plant === "string" && item.plant.startsWith("plant:") &&
+  isFiniteNumber(item.weight) && item.weight > 0 && Object.keys(item).length === 2);
+
+const COVER_MIX_RULES: FieldRules = {
+  order: rule(isSafeCount, "A non-negative integer"),
+  paintValue: rule(isPaintValue, "An integer from 1 to 254"),
+  plants: rule(isMixPlants, "A non-empty list of { plant: plant:<key>, weight > 0 }"),
+  recommendedTiles: optional(isTileRefList, "A list of tile:<key> ids")
+};
+
+/** Cover mixes: weighted cover plants that exist, recommended tiles that exist. */
+const checkCoverMix: PayloadCheck = (payload, path, sink, context) => {
+  const mix = checkFields(payload, path, sink, COVER_MIX_RULES, "{ order, paintValue, plants, recommendedTiles? }");
+  if (Array.isArray(mix?.plants)) for (const { plant } of mix.plants as { plant: string }[])
+    if (!context.ids.has(plant)) sink.add("reference", `${path}.plants`, `Unknown plant ${plant}`);
+  if (Array.isArray(mix?.recommendedTiles)) for (const tile of mix.recommendedTiles as string[])
+    if (!context.ids.has(tile)) sink.add("reference", `${path}.recommendedTiles`, `Unknown tile ${tile}`);
+};
+
 export const PROP_KIND_RULES = {
+  coverMix: { check: checkCoverMix, payload: "coverMix" },
   deposit: { check: checkDeposit, payload: "deposit" },
   plant: { check: checkProp, payload: "prop" },
   shell: { check: checkProp, payload: "prop" },

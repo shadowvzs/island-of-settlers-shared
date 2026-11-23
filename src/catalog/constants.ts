@@ -5,7 +5,7 @@ import type { AssetRoot, ContentKind } from "./types/refs.ts";
 export const CONTENT_KINDS: readonly ContentKind[] = Object.freeze([
   "ware", "building", "bandit", "settler", "soldier", "commander", "ship", "boat",
   "animal", "critter", "fish", "whale", "bird", "butterfly",
-  "tree", "stone", "plant", "shell", "deposit", "decoration", "tile",
+  "tree", "stone", "plant", "shell", "deposit", "decoration", "tile", "coverMix",
   "item", "offer", "nation", "sound", "music"
 ]);
 

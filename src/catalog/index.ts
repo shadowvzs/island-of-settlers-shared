@@ -17,7 +17,7 @@ export {
 } from "./loader.ts";
 export { nationTerrainAffinity } from "./nations.ts";
 export {
-  coverPlantEntries, grassEntries, TILE_MATERIAL_COUNT, tileEntries, tileEntryByKey, tileEntryByMaterial,
+  coverMixEntries, coverPlantEntries, grassEntries, TILE_MATERIAL_COUNT, tileEntries, tileEntryByKey, tileEntryByMaterial,
   tileEntryByVariant, tileMaterialEntries, tilePaintCode, tileVariantEntries
 } from "./tile-catalog.ts";
 export { TILE_BUILDABLE } from "./types/tile-entry.ts";
