@@ -92,6 +92,19 @@ const checkUniqueness = (files: readonly CatalogDataFile[], sink: IssueSink) => 
   });
 };
 
+/** Cover paint bytes are map data: unique across every cover plant. */
+const checkCoverPaintValues = (files: readonly CatalogDataFile[], sink: IssueSink) => {
+  const values = new Map<unknown, string>();
+  for (const file of files) entryList(file, createIssueSink()).forEach((entry, index) => {
+    if (!isPlainObject(entry) || !isPlainObject(entry.prop) || !isPlainObject(entry.prop.cover)) return;
+    const value = entry.prop.cover.paintValue;
+    const owner = values.get(value);
+    if (owner) sink.add("duplicateCode", `${file.file}[${index}].prop.cover.paintValue`,
+      `Cover paint value ${String(value)} is already ${owner}`);
+    values.set(value, String(entry.id));
+  });
+};
+
 const checkFile = (file: CatalogDataFile, context: EntryContext, issues: CatalogIssue[]) => {
   const rule = KIND_RULES[file.kind];
   if (!rule) {
@@ -120,6 +133,7 @@ export const validateCatalog = (source: CatalogSource, options: ValidateOptions 
   const categories = readCategories(source.categories, sink);
   const context: EntryContext = { categories, ids: collectIds(source.files, sink), ...options };
   checkUniqueness(source.files, sink);
+  checkCoverPaintValues(source.files, sink);
   for (const file of source.files) checkFile(file, context, sink.issues);
   return sink.issues;
 };

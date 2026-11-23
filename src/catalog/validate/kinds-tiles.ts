@@ -17,14 +17,25 @@ const checkGenerator = (value: unknown, path: string, sink: IssueSink) => {
   checkFields(value, path, sink, GENERATOR_RULES, "{ randomPlacement?, decorative? }");
 };
 
+const isBoolean = (value: unknown) => typeof value === "boolean";
+const isShare = (value: unknown) => isFiniteNumber(value) && value >= 0 && value <= 1;
+const isWalkCost = (value: unknown) => isSafeCount(value) && value <= 100;
+
 const MATERIAL_RULES: FieldRules = {
   buildable: rule(isOneOf(Object.values(TILE_BUILDABLE)), "0 (none), 1 (normal) or 2 (mine)"),
   coverTint: optional(isRgb, "An [r, g, b] colour"),
+  field: optional(isBoolean, "A boolean"),
   generator: optional(isPlainObject, "A generator block"),
-  grassable: optional(value => typeof value === "boolean", "A boolean"),
+  grassable: optional(isBoolean, "A boolean"),
   material: rule(isOneOf(TERRAIN_GROUND_MATERIALS), "A ground material"),
+  meadowTint: optional(isBoolean, "A boolean"),
   order: rule(isSafeCount, "A non-negative integer"),
-  type: rule(isOneOf(["material"]), "material")
+  resourceBoulders: optional(isBoolean, "A boolean"),
+  road: optional(isBoolean, "A boolean"),
+  roughShare: optional(isShare, "A share from 0 to 1"),
+  treeMaxShare: optional(isShare, "A share from 0 to 1"),
+  type: rule(isOneOf(["material"]), "material"),
+  walkCost: optional(isWalkCost, "An integer from 0 to 100")
 };
 const VARIANT_RULES: FieldRules = {
   channel: rule(isSafeCount, "A non-negative integer"),

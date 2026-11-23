@@ -435,6 +435,14 @@
       }
     },
     "prop": {
+      "cover": {
+        "paintValue": 4,
+        "paintedScale": 1.3,
+        "recommendedTiles": [
+          "tile:grass",
+          "tile:lushGrass"
+        ]
+      },
       "layer": "cover",
       "editor": {
         "order": 3,
@@ -463,6 +471,13 @@
       }
     },
     "prop": {
+      "cover": {
+        "paintValue": 5,
+        "recommendedTiles": [
+          "tile:grass",
+          "tile:lushGrass"
+        ]
+      },
       "layer": "cover",
       "editor": {
         "order": 4,
@@ -491,6 +506,14 @@
       }
     },
     "prop": {
+      "cover": {
+        "paintValue": 6,
+        "recommendedTiles": [
+          "tile:dirt",
+          "tile:sand",
+          "tile:gravel"
+        ]
+      },
       "layer": "cover",
       "editor": {
         "order": 5,
@@ -523,6 +546,13 @@
       "path": "editor-icons/doodad-seed-grass.webp"
     },
     "prop": {
+      "cover": {
+        "paintValue": 7,
+        "recommendedTiles": [
+          "tile:grass",
+          "tile:dirt"
+        ]
+      },
       "editor": {
         "order": 9,
         "tool": "doodad"
@@ -551,6 +581,13 @@
       "path": "editor-icons/doodad-clover.webp"
     },
     "prop": {
+      "cover": {
+        "paintValue": 8,
+        "recommendedTiles": [
+          "tile:grass",
+          "tile:lushGrass"
+        ]
+      },
       "editor": {
         "order": 10,
         "tool": "doodad"
@@ -579,6 +616,13 @@
       "path": "editor-icons/doodad-field-weed.webp"
     },
     "prop": {
+      "cover": {
+        "paintValue": 9,
+        "recommendedTiles": [
+          "tile:dirt",
+          "tile:grass"
+        ]
+      },
       "editor": {
         "order": 11,
         "tool": "doodad"
@@ -607,6 +651,13 @@
       "path": "editor-icons/doodad-yellow-wildflower.webp"
     },
     "prop": {
+      "cover": {
+        "paintValue": 10,
+        "recommendedTiles": [
+          "tile:grass",
+          "tile:lushGrass"
+        ]
+      },
       "editor": {
         "order": 12,
         "tool": "doodad"
@@ -635,6 +686,13 @@
       "path": "editor-icons/doodad-white-wildflower.webp"
     },
     "prop": {
+      "cover": {
+        "paintValue": 11,
+        "recommendedTiles": [
+          "tile:grass",
+          "tile:lushGrass"
+        ]
+      },
       "editor": {
         "order": 13,
         "tool": "doodad"
@@ -663,6 +721,13 @@
       "path": "editor-icons/doodad-pink-wildflower.webp"
     },
     "prop": {
+      "cover": {
+        "paintValue": 12,
+        "recommendedTiles": [
+          "tile:grass",
+          "tile:lushGrass"
+        ]
+      },
       "editor": {
         "order": 14,
         "tool": "doodad"
@@ -691,6 +756,13 @@
       "path": "editor-icons/doodad-thistle.webp"
     },
     "prop": {
+      "cover": {
+        "paintValue": 13,
+        "recommendedTiles": [
+          "tile:dirt",
+          "tile:grass"
+        ]
+      },
       "editor": {
         "order": 15,
         "tool": "doodad"
@@ -719,6 +791,15 @@
       "path": "editor-icons/doodad-savanna-grass.webp"
     },
     "prop": {
+      "cover": {
+        "paintValue": 1,
+        "fieldScale": 0.67,
+        "maxPaintedDensity": 30,
+        "recommendedTiles": [
+          "tile:dirt",
+          "tile:grass"
+        ]
+      },
       "editor": {
         "order": 6,
         "tool": "doodad"
@@ -758,6 +839,14 @@
       "path": "editor-icons/doodad-jungle-grass.webp"
     },
     "prop": {
+      "cover": {
+        "paintValue": 2,
+        "fieldScale": 1.4,
+        "recommendedTiles": [
+          "tile:lushGrass",
+          "tile:forestFloor"
+        ]
+      },
       "editor": {
         "order": 7,
         "tool": "doodad"
@@ -797,6 +886,14 @@
       "path": "editor-icons/doodad-forest-grass.webp"
     },
     "prop": {
+      "cover": {
+        "paintValue": 3,
+        "fieldScale": 1.6,
+        "recommendedTiles": [
+          "tile:forestFloor",
+          "tile:grass"
+        ]
+      },
       "editor": {
         "order": 8,
         "tool": "doodad"

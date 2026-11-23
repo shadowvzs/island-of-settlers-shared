@@ -54,11 +54,37 @@ export interface PropGrassTuning {
   windFlutter: number;
 }
 
+/**
+ * Field-cover data of a cover plant (`layer: cover`): how the map editor paints it and how the field draws it.
+ * `paintValue` is the per-cell map byte, so it is unique, stable and never reused for another plant.
+ */
+export interface PropCoverData {
+  /** Field model scale over the authored mesh (default 1). */
+  fieldScale?: number;
+  /** Most painted tufts per cell; caps kinds whose one model is already a dense clump (default the editor max). */
+  maxPaintedDensity?: number;
+  /** Map-editor paint byte of the plant (1..254; 255 marks a grass-free cell). */
+  paintValue: number;
+  /** Extra scale of painted tufts over the field scale (default 1). */
+  paintedScale?: number;
+  /** Tiles (`tile:<key>`) the plant naturally belongs on: the map editor suggests them. */
+  recommendedTiles?: readonly string[];
+}
+
 /** A ground prop: its `code` is the persisted prop-kind byte (`PROP`, `COVER`, `ADVENTURE_PROP`). */
 export interface PropEntry extends ContentEntryBase<"plant" | "shell" | "stone" | "tree"> {
   code: number;
-  prop: { editor?: EditorToolChoice; generator?: PropGenerator; grass?: PropGrassTuning; layer: PropLayer };
+  prop: {
+    cover?: PropCoverData;
+    editor?: EditorToolChoice;
+    generator?: PropGenerator;
+    grass?: PropGrassTuning;
+    layer: PropLayer;
+  };
 }
+
+/** A cover plant entry that the map editor can paint (`prop.cover`). */
+export type CoverPlantEntry = PropEntry & { kind: "plant"; prop: PropEntry["prop"] & { cover: PropCoverData } };
 
 /** A plant entry that carries biome grass tuning (`prop.grass`). */
 export type GrassPlantEntry<K extends PropEntry["kind"] = PropEntry["kind"]> =

@@ -19,19 +19,37 @@ export interface TileGenerator {
   randomPlacement?: boolean;
 }
 
-/** One splat ground material: its persisted material byte, field-cover tint and palette position. */
+/**
+ * One splat ground material: its persisted material byte, gameplay policies, field-cover tint and palette
+ * position. Absent policy fields keep the engine default noted on each field; a cell follows its dominant
+ * material (largest summed splat weight over its corners) unless a field says it reads a share.
+ */
 export interface TileMaterialData {
   /** 0 = no building, 1 = normal buildings, 2 = mine-class buildings. */
   buildable: TileBuildable;
   /** Field-cover colour multiplier on this ground (the old GROUND_TINTS values). */
   coverTint?: readonly [number, number, number];
+  /** Farm fields, paddies, vines and hives may be laid out on this ground (default true). */
+  field?: boolean;
   generator?: TileGenerator;
-  /** Field cover grows on this material (the old COVER_GROUNDS list). */
+  /** Field cover grows on this material and painting it keeps the props standing there (default false). */
   grassable?: boolean;
   material: TerrainGroundMaterial;
+  /** Grass cover on this ground takes the meadow's patchy macro tint (default false). */
+  meadowTint?: boolean;
   /** Palette position, lower first. */
   order: number;
+  /** A `rocky` resource-guarantee boulder (stones.json `resourcePlacement`) may lie on this ground (default false). */
+  resourceBoulders?: boolean;
+  /** Roads may be laid across this ground (default true). */
+  road?: boolean;
+  /** A cell corner with more than this share of the material is rough ground: lower build quality (default none). */
+  roughShare?: number;
+  /** A tree is planted only where this material's share stays below the value (default 1: no limit). */
+  treeMaxShare?: number;
   type: "material";
+  /** Extra unit walk cost on a full share of this ground, over the open-ground cost 10 (default 0). */
+  walkCost?: number;
 }
 
 /** One render-only ground variant painted over a material; its channel is append-only (save data). */

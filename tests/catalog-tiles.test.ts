@@ -97,6 +97,11 @@ test("the validator refuses malformed tile payloads and grass tuning", () => {
     ...grass, id: "tile:test", key: "test", tile: { ...grass.tile, generator: { decorative: "no" } }
   }).includes("payload"));
 
+  // Gameplay policies: booleans, shares 0..1 and integer walk costs.
+  for (const policy of [{ road: "no" }, { roughShare: 2 }, { treeMaxShare: -1 }, { walkCost: 1.5 }])
+    assert.ok(codesWith("tile", { ...grass, tile: { ...grass.tile, ...policy } }).includes("payload"));
+  assert.ok(!codesWith("tile", { ...grass, tile: { ...grass.tile, field: false, road: false } })
+    .includes("payload"));
   const variant = { ...tile("coarseStones"), id: "tile:test", key: "test" };
   assert.deepEqual(codesWith("tile", variant), []);
   assert.ok(codesWith("tile", { ...variant, id: "tile:test", key: "test", code: 9 }).includes("payload"));
@@ -107,10 +112,17 @@ test("the validator refuses malformed tile payloads and grass tuning", () => {
     ...variant, id: "tile:test", key: "test", tile: { ...variant.tile, variant: "lava" }
   }).includes("payload"));
 
+  const source = structuredClone(entryByKey("plant", "forestGrass")!);
   const forest = {
-    ...structuredClone(entryByKey("plant", "forestGrass")!), code: 99, id: "plant:test", key: "test"
+    ...source, code: 99, id: "plant:test", key: "test",
+    prop: { ...source.prop, cover: { ...source.prop.cover!, paintValue: 99 } }
   };
   assert.deepEqual(codesWith("plant", forest), []);
+  // The cover paint byte is map data: unique, 1..254, and recommended tiles must exist.
+  const withCover = (cover: object) => ({ ...forest, prop: { ...forest.prop, cover: { ...forest.prop.cover, ...cover } } });
+  assert.ok(codesWith("plant", withCover({ paintValue: 3 })).includes("duplicateCode"));
+  assert.ok(codesWith("plant", withCover({ paintValue: 255 })).includes("payload"));
+  assert.ok(codesWith("plant", withCover({ recommendedTiles: ["tile:lava"] })).includes("reference"));
   assert.ok(codesWith("plant", {
     ...forest, id: "plant:test", key: "test",
     prop: { ...forest.prop, layer: "worldProp" }

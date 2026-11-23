@@ -43,8 +43,8 @@ export type {
 } from "./nation.ts";
 export type { OfferEntry } from "./offer.ts";
 export type {
-  DepositEntry, EditorToolChoice, GrassPlantEntry, PropEntry, PropGenerator, PropGrassTuning, PropLayer,
-  ResourcePlacement
+  CoverPlantEntry, DepositEntry, EditorToolChoice, GrassPlantEntry, PropCoverData, PropEntry, PropGenerator,
+  PropGrassTuning, PropLayer, ResourcePlacement
 } from "./props.ts";
 export type {
   AssetRef, AssetRoot, ContentId, ContentKind, CueId, ModelRef, RecipeId, RuleId, SidecarRef

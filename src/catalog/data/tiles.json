@@ -15,7 +15,8 @@
       "buildable": 1,
       "order": 0,
       "grassable": true,
-      "coverTint": [0.84, 0.89, 0.56]
+      "coverTint": [0.84, 0.89, 0.56],
+      "meadowTint": true
     }
   },
   {
@@ -34,7 +35,8 @@
       "buildable": 1,
       "order": 1,
       "grassable": true,
-      "coverTint": [0.68, 0.87, 0.47]
+      "coverTint": [0.68, 0.87, 0.47],
+      "meadowTint": true
     }
   },
   {
@@ -53,7 +55,8 @@
       "buildable": 1,
       "order": 2,
       "grassable": true,
-      "coverTint": [0.5, 0.55, 0.36]
+      "coverTint": [0.5, 0.55, 0.36],
+      "walkCost": 2
     }
   },
   {
@@ -71,7 +74,8 @@
       "material": "dirt",
       "buildable": 1,
       "order": 3,
-      "coverTint": [0.78, 0.72, 0.48]
+      "coverTint": [0.78, 0.72, 0.48],
+      "resourceBoulders": true
     }
   },
   {
@@ -84,7 +88,7 @@
     "tags": ["tile", "ground", "material", "sandy"],
     "text": { "name": { "key": "mapEditor.catalog.tile.sand", "en": "Sandy shore" } },
     "icon": { "root": "clientAssets", "path": "editor-icons/tile-sand.webp" },
-    "tile": { "type": "material", "material": "sand", "buildable": 1, "order": 4 }
+    "tile": { "type": "material", "material": "sand", "buildable": 1, "order": 4, "walkCost": 3 }
   },
   {
     "id": "tile:rock",
@@ -101,7 +105,10 @@
       "material": "rock",
       "buildable": 0,
       "order": 5,
-      "generator": { "decorative": false }
+      "generator": { "decorative": false },
+      "resourceBoulders": true,
+      "roughShare": 0.5,
+      "treeMaxShare": 0.4
     }
   },
   {
@@ -114,7 +121,7 @@
     "tags": ["tile", "ground", "material", "snowy"],
     "text": { "name": { "key": "settings.weather.snow", "en": "Snow" } },
     "icon": { "root": "clientAssets", "path": "editor-icons/tile-snow.webp" },
-    "tile": { "type": "material", "material": "snow", "buildable": 1, "order": 6 }
+    "tile": { "type": "material", "material": "snow", "buildable": 1, "order": 6, "walkCost": 6 }
   },
   {
     "id": "tile:gravel",
@@ -131,7 +138,9 @@
       "material": "gravel",
       "buildable": 1,
       "order": 7,
-      "generator": { "randomPlacement": false }
+      "generator": { "randomPlacement": false },
+      "resourceBoulders": true,
+      "treeMaxShare": 0.55
     }
   },
   {
@@ -149,7 +158,9 @@
       "material": "mineGravel",
       "buildable": 2,
       "order": 8,
-      "generator": { "randomPlacement": false }
+      "generator": { "randomPlacement": false },
+      "resourceBoulders": true,
+      "treeMaxShare": 0.4
     }
   },
   {

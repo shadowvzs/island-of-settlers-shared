@@ -1,7 +1,7 @@
 import { entriesOfKind, entryByKey } from "./loader.ts";
 import { TERRAIN_GROUND_MATERIALS } from "./terrain.ts";
 import type {
-  EntryOfKind, GrassPlantEntry, TileEntry, TileMaterialData, TileVariantData
+  CoverPlantEntry, EntryOfKind, GrassPlantEntry, TileEntry, TileMaterialData, TileVariantData
 } from "./types/index.ts";
 
 /**
@@ -41,6 +41,14 @@ export const tileEntryByVariant = (variant: TileVariantData["variant"]): TileEnt
 export const tilePaintCode = (entry: TileEntry): number => entry.tile.type === "variant"
   ? TILE_MATERIAL_COUNT + entry.tile.channel
   : entry.code!;
+
+const isCoverPlant = (entry: EntryOfKind<"plant">): entry is CoverPlantEntry => entry.prop.cover !== undefined;
+
+/** Cover plants the map editor can paint (`prop.cover`), in their editor order. */
+export const coverPlantEntries = (): readonly CoverPlantEntry[] =>
+  entriesOfKind("plant")
+    .filter(isCoverPlant)
+    .sort((first, second) => (first.prop.editor?.order ?? 0) - (second.prop.editor?.order ?? 0));
 
 const isGrassPlant = (entry: EntryOfKind<"plant">): entry is GrassPlantEntry<"plant"> =>
   entry.prop.grass !== undefined;

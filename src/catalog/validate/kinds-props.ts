@@ -41,17 +41,44 @@ const GRASS_RULES: FieldRules = {
   windFlutter: rule(isFiniteNumber, "A finite number")
 };
 
+/** Paint bytes 1..254: 0 keeps the biome mix and 255 marks a grass-free cell. */
+const isPaintValue = (value: unknown) => isSafeCount(value) && value >= 1 && value <= 254;
+const isPositive = (value: unknown) => isFiniteNumber(value) && value > 0;
+const isTileRefList = (value: unknown) => Array.isArray(value) &&
+  value.every(item => typeof item === "string" && item.startsWith("tile:"));
+
+const COVER_RULES: FieldRules = {
+  fieldScale: optional(isPositive, "A positive number"),
+  maxPaintedDensity: optional(value => isSafeCount(value) && (value as number) > 0, "A positive integer"),
+  paintValue: rule(isPaintValue, "An integer from 1 to 254"),
+  paintedScale: optional(isPositive, "A positive number"),
+  recommendedTiles: optional(isTileRefList, "A list of tile:<key> ids")
+};
+
+const checkCover: PayloadCheck = (value, path, sink, context) => {
+  const cover = checkFields(value, path, sink, COVER_RULES,
+    "{ paintValue, fieldScale?, paintedScale?, maxPaintedDensity?, recommendedTiles? }");
+  if (!Array.isArray(cover?.recommendedTiles)) return;
+  for (const tile of cover.recommendedTiles as string[])
+    if (!context.ids.has(tile)) sink.add("reference", `${path}.recommendedTiles`, `Unknown tile ${tile}`);
+};
+
 const PROP_RULES: FieldRules = {
+  cover: optional(isPlainObject, "A cover paint block"),
   editor: optional(isPlainObject, "An editor tool choice"),
   generator: optional(isPlainObject, "A generator block"),
   grass: optional(isPlainObject, "A biome grass tuning block"),
   layer: rule(isOneOf(["adventure", "cover", "worldProp"]), "adventure, cover or worldProp")
 };
 
-/** Ground props: the persisted prop-kind byte is required; biome grass tuning only on cover plants. */
-const checkProp: PayloadCheck = (payload, path, sink, _context, entry) => {
+/** Ground props: the persisted prop-kind byte is required; cover data and grass tuning only on cover plants. */
+const checkProp: PayloadCheck = (payload, path, sink, context, entry) => {
   const fields = checkFields(payload, path, sink, PROP_RULES,
-    "{ layer, editor?, generator?, grass? }");
+    "{ layer, cover?, editor?, generator?, grass? }");
+  if (fields?.cover !== undefined) {
+    checkCover(fields.cover, `${path}.cover`, sink, context, entry);
+    if (fields.layer !== "cover") sink.add("payload", `${path}.cover`, "Only cover plants carry cover paint data");
+  }
   if (fields?.editor !== undefined) checkEditor(fields.editor, `${path}.editor`, sink);
   if (fields?.generator !== undefined) checkGenerator(fields.generator, `${path}.generator`, sink);
   if (fields?.grass !== undefined) {
