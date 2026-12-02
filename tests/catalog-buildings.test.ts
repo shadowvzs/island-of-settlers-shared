@@ -26,7 +26,7 @@ test("BuildingType equals the active building codes; retired codes stay reserved
   for (const [name, code] of Object.entries(BuildingType))
     assert.equal(active[code]?.toLowerCase(), name.toLowerCase(), name);
   const retired = catalogEntries().filter(entry => entry.kind === "building" && entry.retired).map(entry => entry.code);
-  assert.deepEqual(retired.sort((first, second) => (first ?? 0) - (second ?? 0)), [30, 38, 44, 48, 52, 56, 63]);
+  assert.deepEqual(retired.sort((first, second) => (first ?? 0) - (second ?? 0)), [30, 38, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 63]);
 });
 
 test("buildings sit in the building panel tabs; only the headquarters is not placeable", () => {

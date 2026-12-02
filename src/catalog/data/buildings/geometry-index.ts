@@ -1,12 +1,9 @@
 import armory from "./armory/geometry.json" with { type: "json" };
 import bakery from "./bakery/geometry.json" with { type: "json" };
 import barracks from "./barracks/geometry.json" with { type: "json" };
-import basaltQuarry from "./basaltQuarry/geometry.json" with { type: "json" };
 import bigResidence from "./bigResidence/geometry.json" with { type: "json" };
 import brewery from "./brewery/geometry.json" with { type: "json" };
 import catapult from "./catapult/geometry.json" with { type: "json" };
-import cedarForester from "./cedarForester/geometry.json" with { type: "json" };
-import cedarWoodcutter from "./cedarWoodcutter/geometry.json" with { type: "json" };
 import charburner from "./charburner/geometry.json" with { type: "json" };
 import coalMine from "./coalMine/geometry.json" with { type: "json" };
 import commandersLodge from "./commandersLodge/geometry.json" with { type: "json" };
@@ -17,21 +14,14 @@ import forester from "./forester/geometry.json" with { type: "json" };
 import fortress from "./fortress/geometry.json" with { type: "json" };
 import goldMine from "./goldMine/geometry.json" with { type: "json" };
 import graniteMine from "./graniteMine/geometry.json" with { type: "json" };
-import graniteQuarry from "./graniteQuarry/geometry.json" with { type: "json" };
 import guardhouse from "./guardhouse/geometry.json" with { type: "json" };
 import harbour from "./harbour/geometry.json" with { type: "json" };
-import hardwoodForester from "./hardwoodForester/geometry.json" with { type: "json" };
-import hardwoodWoodcutter from "./hardwoodWoodcutter/geometry.json" with { type: "json" };
 import headquarters from "./headquarters/geometry.json" with { type: "json" };
 import hunter from "./hunter/geometry.json" with { type: "json" };
 import ironMine from "./ironMine/geometry.json" with { type: "json" };
 import ironSmelter from "./ironSmelter/geometry.json" with { type: "json" };
 import leatherworks from "./leatherworks/geometry.json" with { type: "json" };
-import limestoneQuarry from "./limestoneQuarry/geometry.json" with { type: "json" };
 import lookoutTower from "./lookoutTower/geometry.json" with { type: "json" };
-import mahoganyForester from "./mahoganyForester/geometry.json" with { type: "json" };
-import mahoganyWoodcutter from "./mahoganyWoodcutter/geometry.json" with { type: "json" };
-import marbleQuarry from "./marbleQuarry/geometry.json" with { type: "json" };
 import mediumResidence from "./mediumResidence/geometry.json" with { type: "json" };
 import metalworks from "./metalworks/geometry.json" with { type: "json" };
 import militaryAcademy from "./militaryAcademy/geometry.json" with { type: "json" };
@@ -48,8 +38,6 @@ import smallResidence from "./smallResidence/geometry.json" with { type: "json" 
 import storehouse from "./storehouse/geometry.json" with { type: "json" };
 import tannery from "./tannery/geometry.json" with { type: "json" };
 import vineyard from "./vineyard/geometry.json" with { type: "json" };
-import walnutForester from "./walnutForester/geometry.json" with { type: "json" };
-import walnutWoodcutter from "./walnutWoodcutter/geometry.json" with { type: "json" };
 import watchtower from "./watchtower/geometry.json" with { type: "json" };
 import weaver from "./weaver/geometry.json" with { type: "json" };
 import well from "./well/geometry.json" with { type: "json" };
@@ -61,12 +49,9 @@ export const BUILDING_GEOMETRY_FILES = {
   armory,
   bakery,
   barracks,
-  basaltQuarry,
   bigResidence,
   brewery,
   catapult,
-  cedarForester,
-  cedarWoodcutter,
   charburner,
   coalMine,
   commandersLodge,
@@ -77,21 +62,14 @@ export const BUILDING_GEOMETRY_FILES = {
   fortress,
   goldMine,
   graniteMine,
-  graniteQuarry,
   guardhouse,
   harbour,
-  hardwoodForester,
-  hardwoodWoodcutter,
   headquarters,
   hunter,
   ironMine,
   ironSmelter,
   leatherworks,
-  limestoneQuarry,
   lookoutTower,
-  mahoganyForester,
-  mahoganyWoodcutter,
-  marbleQuarry,
   mediumResidence,
   metalworks,
   militaryAcademy,
@@ -108,8 +86,6 @@ export const BUILDING_GEOMETRY_FILES = {
   storehouse,
   tannery,
   vineyard,
-  walnutForester,
-  walnutWoodcutter,
   watchtower,
   weaver,
   well,
