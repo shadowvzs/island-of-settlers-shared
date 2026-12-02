@@ -2,7 +2,9 @@ import { nationQuestWare } from "../building-data/drinks.ts";
 import { buildingsWithRules } from "../building-data/rules.ts";
 import { entriesOfKind } from "../loader.ts";
 import { MAX_PLAYER_LEVEL } from "./levels.ts";
-import { isQuestMaterialAvailable, materialMinimumLevel, SAWMILL_RECIPES } from "./materials.ts";
+import {
+  isQuestMaterialAvailable, materialMinimumLevel, RESOURCE_TIERS, type ResourceTierPair, SAWMILL_RECIPES
+} from "./materials.ts";
 import { BIG_QUEST_LEVEL, MEDIUM_QUEST_LEVEL, QUEST_EXCLUDED_WARES, RELIEF_EXCLUDED_DONATIONS } from "./quests.ts";
 
 export { nationQuestWare };
@@ -12,6 +14,10 @@ type QuestTier = "small" | "medium" | "big";
 type WarePools = Readonly<Record<QuestTier, ReadonlyMap<string, number>>>;
 
 const SAWMILL_LOGIC = "rule:production.sawmill";
+/** The base producers whose material tier is a production choice, and the ware each tier makes. */
+const TIER_PRODUCERS: Readonly<Record<string, (pair: ResourceTierPair) => string>> = {
+  quarry: pair => pair.stone, woodcutter: pair => pair.logs
+};
 let cachedPools: WarePools | undefined;
 
 /** Mines count as medium buildings; buildings without a tier count as big. */
@@ -31,6 +37,14 @@ const buildWarePools = (): WarePools => {
     const pool = pools[questTier(rules.progressionTier)];
     for (const ware of rules.production.outputs)
       if (!QUEST_EXCLUDED_WARES.has(ware)) addWare(pool, ware, rules.unlockLevel);
+  }
+  // The Woodcutter and Quarry make every material tier's logs and stone (the retired tier specialists' wares),
+  // each from the level its tier unlocks.
+  for (const { entry, rules } of buildingsWithRules()) {
+    const tierWare = TIER_PRODUCERS[entry.key];
+    if (!tierWare) continue;
+    for (const pair of RESOURCE_TIERS.slice(1)) addWare(pools[questTier(rules.progressionTier)], tierWare(pair),
+      Math.max(rules.unlockLevel, materialMinimumLevel(tierWare(pair))));
   }
   // The shared Sawmill owns all timber recipes; retired specialist mill ids have no rules.
   const sawmill = buildingsWithRules().find(({ rules }) => rules.production?.logic === SAWMILL_LOGIC)!.rules;
