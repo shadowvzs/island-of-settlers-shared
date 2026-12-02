@@ -34,6 +34,9 @@
     ],
     "family": "producer"
   },
+  "limits": {
+    "colony": "conquered"
+  },
   "production": {
     "inputs": [],
     "job": "settler:forester",

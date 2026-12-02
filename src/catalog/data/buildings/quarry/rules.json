@@ -33,6 +33,9 @@
     ],
     "family": "producer"
   },
+  "limits": {
+    "colony": "conquered"
+  },
   "output": {
     "capacity": 6
   },
