@@ -351,7 +351,7 @@
     "id": "tree:sparseOak",
     "kind": "tree",
     "key": "sparseOak",
-    "code": 42,
+    "code": 41,
     "category": "tree",
     "family": "tree",
     "tags": [
@@ -382,7 +382,7 @@
     "id": "tree:sparseBirch",
     "kind": "tree",
     "key": "sparseBirch",
-    "code": 43,
+    "code": 42,
     "category": "tree",
     "family": "tree",
     "tags": [

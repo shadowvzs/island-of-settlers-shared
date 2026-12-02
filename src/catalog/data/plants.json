@@ -450,40 +450,10 @@
     }
   },
   {
-    "id": "plant:pitaBush",
-    "kind": "plant",
-    "key": "pitaBush",
-    "code": 27,
-    "category": "plant",
-    "family": "plant",
-    "tags": [
-      "groundDecoration"
-    ],
-    "actor": {
-      "capabilities": [],
-      "targetOf": [
-        "spawn"
-      ]
-    },
-    "text": {
-      "name": {
-        "key": "mapEditor.option.decoration.pitaBush",
-        "en": "Pita bush"
-      }
-    },
-    "icon": {
-      "root": "clientAssets",
-      "path": "editor-icons/doodad-pita-bush.webp"
-    },
-    "prop": {
-      "layer": "worldProp"
-    }
-  },
-  {
     "id": "plant:cactus",
     "kind": "plant",
     "key": "cactus",
-    "code": 41,
+    "code": 40,
     "category": "plant",
     "family": "plant",
     "tags": [
@@ -512,7 +482,7 @@
     "id": "plant:shortGrass",
     "kind": "plant",
     "key": "shortGrass",
-    "code": 28,
+    "code": 27,
     "category": "plant",
     "family": "plant.cover",
     "tags": [
@@ -548,7 +518,7 @@
     "id": "plant:tallGrass",
     "kind": "plant",
     "key": "tallGrass",
-    "code": 29,
+    "code": 28,
     "category": "plant",
     "family": "plant.cover",
     "tags": [
@@ -583,7 +553,7 @@
     "id": "plant:dryTuft",
     "kind": "plant",
     "key": "dryTuft",
-    "code": 30,
+    "code": 29,
     "category": "plant",
     "family": "plant.cover",
     "tags": [
@@ -619,7 +589,7 @@
     "id": "plant:seedGrass",
     "kind": "plant",
     "key": "seedGrass",
-    "code": 31,
+    "code": 30,
     "category": "plant",
     "family": "plant.cover",
     "tags": [
@@ -654,7 +624,7 @@
     "id": "plant:clover",
     "kind": "plant",
     "key": "clover",
-    "code": 32,
+    "code": 31,
     "category": "plant",
     "family": "plant.cover",
     "tags": [
@@ -689,7 +659,7 @@
     "id": "plant:fieldWeed",
     "kind": "plant",
     "key": "fieldWeed",
-    "code": 33,
+    "code": 32,
     "category": "plant",
     "family": "plant.cover",
     "tags": [
@@ -724,7 +694,7 @@
     "id": "plant:yellowFlower",
     "kind": "plant",
     "key": "yellowFlower",
-    "code": 34,
+    "code": 33,
     "category": "plant",
     "family": "plant.cover",
     "tags": [
@@ -759,7 +729,7 @@
     "id": "plant:whiteFlower",
     "kind": "plant",
     "key": "whiteFlower",
-    "code": 35,
+    "code": 34,
     "category": "plant",
     "family": "plant.cover",
     "tags": [
@@ -794,7 +764,7 @@
     "id": "plant:pinkFlower",
     "kind": "plant",
     "key": "pinkFlower",
-    "code": 36,
+    "code": 35,
     "category": "plant",
     "family": "plant.cover",
     "tags": [
@@ -829,7 +799,7 @@
     "id": "plant:thistle",
     "kind": "plant",
     "key": "thistle",
-    "code": 37,
+    "code": 36,
     "category": "plant",
     "family": "plant.cover",
     "tags": [
@@ -864,7 +834,7 @@
     "id": "plant:savannaGrass",
     "kind": "plant",
     "key": "savannaGrass",
-    "code": 46,
+    "code": 45,
     "category": "plant",
     "family": "plant.cover",
     "tags": [
@@ -912,7 +882,7 @@
     "id": "plant:jungleGrass",
     "kind": "plant",
     "key": "jungleGrass",
-    "code": 47,
+    "code": 46,
     "category": "plant",
     "family": "plant.cover",
     "tags": [
@@ -959,7 +929,7 @@
     "id": "plant:forestGrass",
     "kind": "plant",
     "key": "forestGrass",
-    "code": 48,
+    "code": 47,
     "category": "plant",
     "family": "plant.cover",
     "tags": [

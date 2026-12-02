@@ -3,7 +3,7 @@
     "id": "shell:seashell",
     "kind": "shell",
     "key": "seashell",
-    "code": 38,
+    "code": 37,
     "category": "shell",
     "family": "shell",
     "tags": [
@@ -33,7 +33,7 @@
     "id": "shell:snailShell",
     "kind": "shell",
     "key": "snailShell",
-    "code": 39,
+    "code": 38,
     "category": "shell",
     "family": "shell",
     "tags": [
@@ -63,7 +63,7 @@
     "id": "shell:seaStar",
     "kind": "shell",
     "key": "seaStar",
-    "code": 40,
+    "code": 39,
     "category": "shell",
     "family": "shell",
     "tags": [
@@ -93,7 +93,7 @@
     "id": "shell:seaSnailShell",
     "kind": "shell",
     "key": "seaSnailShell",
-    "code": 44,
+    "code": 43,
     "category": "shell",
     "family": "shell",
     "tags": [
@@ -123,7 +123,7 @@
     "id": "shell:openShell",
     "kind": "shell",
     "key": "openShell",
-    "code": 45,
+    "code": 44,
     "category": "shell",
     "family": "shell",
     "tags": [
