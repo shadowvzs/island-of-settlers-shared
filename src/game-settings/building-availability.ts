@@ -3,7 +3,8 @@ import { RESOURCE_TIERS } from "../catalog/balance/materials.ts";
 /**
  * MAP BUILDING AVAILABILITY (owner 2026-11-17): one model for every map kind. `tier` is the highest building
  * level AND the highest material tier (level 2 hardwood + marble … level 5 mahogany + granite), so level and
- * material can never contradict. `banned` removes building types; `levelCaps` lowers single types further.
+ * material can never contradict. `banned` removes building types; `levelCaps` lowers single types further;
+ * `bannedWares` / `bannedDeposits` remove single wares and deposit kinds.
  * Absent fields narrow nothing. Pure and worker-safe: the simulation, editor, verifier and API share it.
  */
 export interface BuildingLevelCap {
@@ -14,6 +15,16 @@ export interface BuildingLevelCap {
 export interface BuildingAvailability {
   /** Unique, ascending catalog ids the player (and computer factions) may not build here. */
   banned?: number[];
+  /**
+   * Deposit kinds (owner 2026-12-02), unique and a-z: ore keys of the deposit catalog (`ironOre`) and stone
+   * deposits as `<stone>Deposit` (`marbleDeposit`). The map holds none of them; the editor refuses placing them.
+   */
+  bannedDeposits?: string[];
+  /**
+   * Ware keys (owner 2026-12-02), unique and a-z: never produced here. Choice buttons hide them, a building whose
+   * every product is banned cannot be built, quest and market pools drop them. Catalog keys are checked by the caller.
+   */
+  bannedWares?: string[];
   /** Per-type highest building level (1..tier), ascending by type. */
   levelCaps?: BuildingLevelCap[];
   /** Highest building level and material tier, 1..5; absent = 5. */
@@ -23,6 +34,8 @@ export interface BuildingAvailability {
 export const MIN_BUILDING_TIER = 1;
 export const MAX_BUILDING_TIER = 5;
 export const MAX_BANNED_BUILDINGS = 128;
+/** The most banned wares or deposit kinds one map stores. */
+export const MAX_BANNED_KEYS = 128;
 
 const isTier = (value: unknown): value is number =>
   Number.isSafeInteger(value) && (value as number) >= MIN_BUILDING_TIER && (value as number) <= MAX_BUILDING_TIER;
@@ -39,13 +52,19 @@ const isLevelCap = (value: unknown): value is BuildingLevelCap => {
 const validBanned = (value: unknown) =>
   value === undefined || (Array.isArray(value) && value.length <= MAX_BANNED_BUILDINGS && ascendingIds(value));
 
+const ascendingKeys = (values: readonly unknown[]) => values.every((key, index) =>
+  typeof key === "string" && key.length > 0 && (index === 0 || key > (values[index - 1] as string)));
+
+const validBannedKeys = (value: unknown) =>
+  value === undefined || (Array.isArray(value) && value.length <= MAX_BANNED_KEYS && ascendingKeys(value));
+
 const validLevelCaps = (value: unknown) => {
   if (value === undefined) return true;
   if (!Array.isArray(value) || value.length > MAX_BANNED_BUILDINGS || !value.every(isLevelCap)) return false;
   return ascendingIds(value.map(cap => cap.type));
 };
 
-const ALLOWED_KEYS = new Set(["banned", "levelCaps", "tier"]);
+const ALLOWED_KEYS = new Set(["banned", "bannedDeposits", "bannedWares", "levelCaps", "tier"]);
 
 /** The stored shape (map file, save, command argument); catalog ids are checked by the caller. */
 export const isBuildingAvailability = (value: unknown): value is BuildingAvailability => {
@@ -53,7 +72,8 @@ export const isBuildingAvailability = (value: unknown): value is BuildingAvailab
   const record = value as Record<string, unknown>;
   if (!Object.keys(record).every(key => ALLOWED_KEYS.has(key))) return false;
   if (record.tier !== undefined && !isTier(record.tier)) return false;
-  return validBanned(record.banned) && validLevelCaps(record.levelCaps);
+  return validBanned(record.banned) && validLevelCaps(record.levelCaps) &&
+    validBannedKeys(record.bannedDeposits) && validBannedKeys(record.bannedWares);
 };
 
 /** The player's home-island override: map-shaped rules plus the sandbox unlock (every level gate open). */
@@ -90,11 +110,28 @@ const wareResourceTiers: ReadonlyMap<string, number> = new Map(RESOURCE_TIERS.fl
 /** The material resource tier of a ware; undefined for every non-material ware. */
 export const wareResourceTier = (ware: string) => wareResourceTiers.get(ware);
 
-/** Quest and market pools keep a ware only when the map tier allows its material tier (others always). */
+/** The map tier allows the ware's material tier (every non-material ware passes). */
 export const isWareAllowedByTier = (rules: BuildingAvailability | undefined, ware: string) => {
   const tier = wareResourceTier(ware);
   return tier === undefined || isResourceTierAllowed(rules, tier);
 };
+
+export const isWareBanned = (rules: BuildingAvailability | undefined, ware: string) =>
+  !!rules?.bannedWares?.includes(ware);
+
+/**
+ * THE ware rule of a map (owner 2026-12-02): not banned and inside the map tier. Choice buttons, the AI's choices,
+ * production fallbacks, quest and market pools all ask this one helper.
+ */
+export const isWareAllowed = (rules: BuildingAvailability | undefined, ware: string) =>
+  !isWareBanned(rules, ware) && isWareAllowedByTier(rules, ware);
+
+/** A deposit kind (`ironOre`, `marbleDeposit`) the map bans. */
+export const isDepositBanned = (rules: BuildingAvailability | undefined, deposit: string) =>
+  !!rules?.bannedDeposits?.includes(deposit);
+
+const unionKeys = (first: readonly string[] | undefined, second: readonly string[] | undefined) =>
+  [...new Set([...first ?? [], ...second ?? []])].sort();
 
 /**
  * Two layers narrowed into one: the union of bans, the lower tier and the lower per-type cap. Used to put a
@@ -111,8 +148,12 @@ export const narrowBuildingAvailability = (
     caps.set(cap.type, Math.min(cap.level, caps.get(cap.type) ?? MAX_BUILDING_TIER));
   const levelCaps = [...caps].sort(([a], [b]) => a - b).map(([type, level]) => ({ level, type }));
   const tier = Math.min(availabilityTier(base), availabilityTier(extra));
+  const bannedDeposits = unionKeys(base.bannedDeposits, extra.bannedDeposits);
+  const bannedWares = unionKeys(base.bannedWares, extra.bannedWares);
   return {
     ...(banned.length ? { banned } : {}),
+    ...(bannedDeposits.length ? { bannedDeposits } : {}),
+    ...(bannedWares.length ? { bannedWares } : {}),
     ...(levelCaps.length ? { levelCaps } : {}),
     ...(tier < MAX_BUILDING_TIER ? { tier } : {})
   };
