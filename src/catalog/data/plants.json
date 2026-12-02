@@ -360,6 +360,36 @@
     }
   },
   {
+    "id": "plant:broadleafHerb",
+    "kind": "plant",
+    "key": "broadleafHerb",
+    "code": 26,
+    "category": "plant",
+    "family": "plant",
+    "tags": [
+      "groundDecoration"
+    ],
+    "actor": {
+      "capabilities": [],
+      "targetOf": [
+        "spawn"
+      ]
+    },
+    "text": {
+      "name": {
+        "key": "mapEditor.option.decoration.broadleafHerb",
+        "en": "Broadleaf herb"
+      }
+    },
+    "icon": {
+      "root": "clientAssets",
+      "path": "editor-icons/doodad-broadleaf-herb.webp"
+    },
+    "prop": {
+      "layer": "worldProp"
+    }
+  },
+  {
     "id": "plant:broadleafShrub",
     "kind": "plant",
     "key": "broadleafShrub",
@@ -423,7 +453,7 @@
     "id": "plant:cactus",
     "kind": "plant",
     "key": "cactus",
-    "code": 39,
+    "code": 40,
     "category": "plant",
     "family": "plant",
     "tags": [
@@ -452,7 +482,7 @@
     "id": "plant:shortGrass",
     "kind": "plant",
     "key": "shortGrass",
-    "code": 26,
+    "code": 27,
     "category": "plant",
     "family": "plant.cover",
     "tags": [
@@ -488,7 +518,7 @@
     "id": "plant:tallGrass",
     "kind": "plant",
     "key": "tallGrass",
-    "code": 27,
+    "code": 28,
     "category": "plant",
     "family": "plant.cover",
     "tags": [
@@ -523,7 +553,7 @@
     "id": "plant:dryTuft",
     "kind": "plant",
     "key": "dryTuft",
-    "code": 28,
+    "code": 29,
     "category": "plant",
     "family": "plant.cover",
     "tags": [
@@ -559,7 +589,7 @@
     "id": "plant:seedGrass",
     "kind": "plant",
     "key": "seedGrass",
-    "code": 29,
+    "code": 30,
     "category": "plant",
     "family": "plant.cover",
     "tags": [
@@ -594,7 +624,7 @@
     "id": "plant:clover",
     "kind": "plant",
     "key": "clover",
-    "code": 30,
+    "code": 31,
     "category": "plant",
     "family": "plant.cover",
     "tags": [
@@ -629,7 +659,7 @@
     "id": "plant:fieldWeed",
     "kind": "plant",
     "key": "fieldWeed",
-    "code": 31,
+    "code": 32,
     "category": "plant",
     "family": "plant.cover",
     "tags": [
@@ -664,7 +694,7 @@
     "id": "plant:yellowFlower",
     "kind": "plant",
     "key": "yellowFlower",
-    "code": 32,
+    "code": 33,
     "category": "plant",
     "family": "plant.cover",
     "tags": [
@@ -699,7 +729,7 @@
     "id": "plant:whiteFlower",
     "kind": "plant",
     "key": "whiteFlower",
-    "code": 33,
+    "code": 34,
     "category": "plant",
     "family": "plant.cover",
     "tags": [
@@ -734,7 +764,7 @@
     "id": "plant:pinkFlower",
     "kind": "plant",
     "key": "pinkFlower",
-    "code": 34,
+    "code": 35,
     "category": "plant",
     "family": "plant.cover",
     "tags": [
@@ -769,7 +799,7 @@
     "id": "plant:thistle",
     "kind": "plant",
     "key": "thistle",
-    "code": 35,
+    "code": 36,
     "category": "plant",
     "family": "plant.cover",
     "tags": [
@@ -804,7 +834,7 @@
     "id": "plant:savannaGrass",
     "kind": "plant",
     "key": "savannaGrass",
-    "code": 44,
+    "code": 45,
     "category": "plant",
     "family": "plant.cover",
     "tags": [
@@ -852,7 +882,7 @@
     "id": "plant:jungleGrass",
     "kind": "plant",
     "key": "jungleGrass",
-    "code": 45,
+    "code": 46,
     "category": "plant",
     "family": "plant.cover",
     "tags": [
@@ -899,7 +929,7 @@
     "id": "plant:forestGrass",
     "kind": "plant",
     "key": "forestGrass",
-    "code": 46,
+    "code": 47,
     "category": "plant",
     "family": "plant.cover",
     "tags": [
