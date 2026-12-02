@@ -13,6 +13,12 @@ export interface ResourceTierPair {
 /** Every material tier in tier order (0 softwood/stone, 1 hardwood/marble, … 4 mahogany/granite). */
 export const RESOURCE_TIERS: readonly ResourceTierPair[] = Object.freeze(BALANCE.materials.tiers
   .map(({ logs, planks, stone, tier, wood }) => Object.freeze({ tier, wood, stone, logs, planks })));
+/** Planting, cutting and quarrying time factor per tier (balance `workTime`; higher tiers are slower). */
+export const MATERIAL_TIER_WORK_TIME: readonly number[] = Object.freeze(BALANCE.materials.tiers
+  .map(entry => entry.workTime));
+/** Tree growth time factor per tier of the tree's species (balance `growthTime`). */
+export const MATERIAL_TIER_GROWTH_TIME: readonly number[] = Object.freeze(BALANCE.materials.tiers
+  .map(entry => entry.growthTime));
 /** Discovery pools and construction-material rewards follow the home-island progression. */
 export const RESOURCE_TIER_MINIMUM_LEVEL: Readonly<Record<ResourceTier, number>> = Object.freeze(Object.fromEntries(
   BALANCE.materials.tiers.map(({ minimumLevel, tier }) => [tier, minimumLevel])) as Record<ResourceTier, number>);

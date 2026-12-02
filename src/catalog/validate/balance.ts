@@ -36,6 +36,8 @@ const checkWareLists = (data: Fields, wares: ReadonlySet<string>, sink: IssueSin
   }
 };
 
+const isTimeFactor = (value: unknown) => typeof value === "number" && Number.isFinite(value) && value >= 1;
+
 const checkMaterialTiers = (data: Fields, wares: ReadonlySet<string>, sink: IssueSink) => {
   const tiers = at(data, "materials.tiers");
   if (!Array.isArray(tiers)) return sink.add("shape", `${FILE}.materials.tiers`, "A list of material tiers");
@@ -44,6 +46,8 @@ const checkMaterialTiers = (data: Fields, wares: ReadonlySet<string>, sink: Issu
     if (!isPlainObject(tier) || tier.tier !== index) return sink.add("shape", path, `Tier ${index} in tier order`);
     for (const field of MATERIAL_FIELDS) checkWare(tier[field], `${path}.${field}`, wares, sink);
     if (!isPositiveCount(tier.minimumLevel)) sink.add("payload", `${path}.minimumLevel`, "A positive level");
+    for (const field of ["growthTime", "workTime"])
+      if (!isTimeFactor(tier[field])) sink.add("payload", `${path}.${field}`, "A time factor of at least 1");
   });
 };
 

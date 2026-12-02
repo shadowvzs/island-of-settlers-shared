@@ -14,23 +14,24 @@
   "materials": {
     "tiers": [
       {
-        "tier": 0, "wood": "softwood", "stone": "stone", "logs": "logs", "planks": "planks", "minimumLevel": 1
+        "tier": 0, "wood": "softwood", "stone": "stone", "logs": "logs", "planks": "planks", "minimumLevel": 1,
+        "growthTime": 1.0, "workTime": 1.0
       },
       {
         "tier": 1, "wood": "hardwood", "stone": "marble", "logs": "hardwoodLogs", "planks": "hardwoodPlanks",
-        "minimumLevel": 18
+        "minimumLevel": 18, "growthTime": 1.2, "workTime": 1.2
       },
       {
         "tier": 2, "wood": "cedar", "stone": "limestone", "logs": "cedarLogs", "planks": "cedarPlanks",
-        "minimumLevel": 22
+        "minimumLevel": 22, "growthTime": 1.4, "workTime": 1.4
       },
       {
         "tier": 3, "wood": "walnut", "stone": "basalt", "logs": "walnutLogs", "planks": "walnutPlanks",
-        "minimumLevel": 26
+        "minimumLevel": 26, "growthTime": 1.6, "workTime": 1.6
       },
       {
         "tier": 4, "wood": "mahogany", "stone": "granite", "logs": "mahoganyLogs", "planks": "mahoganyPlanks",
-        "minimumLevel": 28
+        "minimumLevel": 28, "growthTime": 1.8, "workTime": 1.8
       }
     ]
   },

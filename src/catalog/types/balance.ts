@@ -12,12 +12,16 @@ export type RoadTier = "dirt" | "stone" | "marble" | "limestone" | "basalt" | "g
 
 /** One construction material tier: its wood, logs, planks and stone wares and the level that unlocks them. */
 export interface MaterialTierBalance {
+  /** Tree growth time of the tier's species, a multiple of the base growth time (1 = softwood). */
+  growthTime: number;
   logs: string;
   minimumLevel: number;
   planks: string;
   stone: string;
   tier: ResourceTier;
   wood: string;
+  /** Planting, cutting and quarrying time of the tier, a multiple of the authored cycle (1 = softwood/stone). */
+  workTime: number;
 }
 
 export interface LevelBalance {
