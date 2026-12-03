@@ -288,12 +288,12 @@
     "text": {
       "name": {
         "key": "mapEditor.option.decoration.berryBush",
-        "en": "Berry bush"
+        "en": "Red-barked shrub"
       }
     },
     "icon": {
       "root": "clientAssets",
-      "path": "editor-icons/doodad-berry-bush.webp"
+      "path": "editor-icons/doodad-red-barked-shrub.webp"
     },
     "prop": {
       "layer": "worldProp"
